@@ -142,7 +142,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
         criterion = nn.CrossEntropyLoss()
         
-        trainable_params = list(model.parameters()) + list(linear_classifier.parameters())
+        #trainable_params = list(model.parameters()) + list(linear_classifier.parameters())
+        trainable_params = [p for p in model.parameters() if p.requires_grad] + [p for p in linear_classifier.parameters() if p.requires_grad]
         
         print( 'trainable_params')
 
