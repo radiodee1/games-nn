@@ -325,7 +325,7 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
     lora_path = load_lora_path(output_path)
 
     if (lora_path is not None) :
-        classifier = PeftModel.from_pretrained(classifier, lora_path , is_trainable=False)
+        classifier = PeftModel.from_pretrained(classifier, lora_path , is_trainable=True)
         #show_keys(classifier.state_dict())
     else:
         print('must train model!!')
