@@ -29,14 +29,15 @@ save_checkpoint = False
 model = None
 model_peft = None
 use_lora = True
+lora_trim = 0
 
 criterion = None
 optimizer = None
 optimizer_flag = False
 
-def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_key='vitl', foldername='train', lora=False):
+def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_key='vitl', foldername='train', lora_num=-1):
     global load_checkpoint, save_checkpoint, output_path, csv_output_pic_folder, csv_output_pic_filenumber
-    global output_path_filenumber, pt_key
+    global output_path_filenumber, pt_key, lora_trim
 
     pt_key = size_key
     csv_output_pic_folder = foldername
@@ -54,6 +55,9 @@ def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_
     load_checkpoint = load_checkpoint_in
     save_checkpoint = save_checkpoint_in
     #print(output_path, 'path set')
+
+    lora_trim = lora_num 
+
 
 def highest_number(search_name):
     j = glob.glob(search_name + "*")
@@ -91,7 +95,7 @@ def show_keys(in_dict):
 
 
 def train_simple(model_input, linear_classifier, out_patch_features_pt):
-    global train_loss, train_loss_past, criterion, optimizer, optimizer_flag, model_peft, model, output_path
+    global train_loss, train_loss_past, criterion, optimizer, optimizer_flag, model_peft, model, output_path, lora_trim
 
     print('train_simple')
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -104,9 +108,19 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             parameter.requires_grad = False
 
         # Run this to look at the exact names of your linear layers
+        target = []
+        target_modules = []
         for name, module in model.named_modules():
             if isinstance(module, torch.nn.Linear):
                 print(name)
+                if lora_trim >= 0:
+                    target.append(name)
+
+        if lora_trim > 0:
+            target_modules = target[- lora_trim:]
+            print(target_modules)
+        elif lora_trim == 0:
+            target_modules = target
 
         if use_lora:
 
@@ -116,7 +130,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
             else:
                 
-                target_modules = r".*linear|.*pooler\.cross_attention_block\.(xattn|mlp)\.(q|kv|fc1|fc2)|.*pooler\.blocks\.\d+\.(attn|mlp)\.(qkv|q|kv|query|key|value|proj|fc1|fc2)$"
+                if len(target_modules) == 0:
+                    target_modules = r".*linear|.*pooler\.cross_attention_block\.(xattn|mlp)\.(q|kv|fc1|fc2)|.*pooler\.blocks\.\d+\.(attn|mlp)\.(qkv|q|kv|query|key|value|proj|fc1|fc2)$"
                 print(target_modules)
 
                 peft_config = LoraConfig(
@@ -132,11 +147,15 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
                 model_peft = get_peft_model(model, peft_config)
             
+                if lora_trim == -1:
+                    model_peft.disable_adapter()
+
             #model_peft.print_trainable_parameters()
             model = model_peft
 
         for parameter in linear_classifier.parameters():
-            parameter.requires_grad = True
+            if lora_trim > -1:
+                parameter.requires_grad = True
 
         model.print_trainable_parameters()
 
