@@ -153,10 +153,11 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             print(lora_trim, 'lora_trim')
             if lora_trim == -1:
                 model.disable_adapter()
+                print('disable_adapter')
 
 
         for parameter in linear_classifier.parameters():
-            if lora_trim > -1:
+            if lora_trim > -1 or True:
                 parameter.requires_grad = True
 
         model.print_trainable_parameters()
