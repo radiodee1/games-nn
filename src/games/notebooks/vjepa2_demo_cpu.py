@@ -319,7 +319,7 @@ def forward_vjepa_video(model_hf, model_pt, hf_transform, pt_transform ):
 
 
 def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
-    global linear_classifier
+    global linear_classifier, args_lora
     argmax_user = True
     print('classification_results')
 
