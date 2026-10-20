@@ -34,7 +34,7 @@ criterion = None
 optimizer = None
 optimizer_flag = False
 
-def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_key='vitl', foldername='train'):
+def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_key='vitl', foldername='train', lora=False):
     global load_checkpoint, save_checkpoint, output_path, csv_output_pic_folder, csv_output_pic_filenumber
     global output_path_filenumber, pt_key
 
@@ -116,7 +116,7 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
             else:
                 
-                target_modules = r".*pooler\.cross_attention_block\.(xattn|mlp)\.(q|kv|fc1|fc2)|.*pooler\.blocks\.\d+\.(attn|mlp)\.(qkv|q|kv|query|key|value|proj|fc1|fc2)$"
+                target_modules = r".*linear|.*pooler\.cross_attention_block\.(xattn|mlp)\.(q|kv|fc1|fc2)|.*pooler\.blocks\.\d+\.(attn|mlp)\.(qkv|q|kv|query|key|value|proj|fc1|fc2)$"
                 print(target_modules)
 
                 peft_config = LoraConfig(

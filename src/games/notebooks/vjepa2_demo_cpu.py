@@ -62,6 +62,7 @@ image_batch_size = 2 #1  # 2 # 4
 choose_img = []
 change_hidden_dim = True
 args_foldername = 'train'
+args_lora = False
 home_dir = os.path.expanduser('~')
 LOCAL_FILE_STORE = 'workspace/VJEPA2_FILES/demo/'
 output_path_filenumber = 0 
@@ -492,6 +493,7 @@ if __name__ == "__main__":
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
     parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", or "21vitl" ')
     parser.add_argument('--batch', type=int, default=2, help='choose batch size')
+    parser.add_argument('--lora', action="store_true", help='Use Lora.')
     args = parser.parse_args()
 
     if args.single:
@@ -512,6 +514,8 @@ if __name__ == "__main__":
     image_batch_size = args.batch 
 
     pt_key = args.key 
+
+    args_lora = args.lora
 
     checkpoint_options(args.load_checkpoint, args.save_checkpoint, pt_key, args_foldername)
     x = run_sample_inference(args.key)
