@@ -150,10 +150,10 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             #model_peft.print_trainable_parameters()
             model = model_peft
             
-            print(lora_trim, 'lora_trim')
-            if lora_trim == -1:
-                model.disable_adapter()
-                print('disable_adapter')
+        print(lora_trim, 'lora_trim')
+        if lora_trim == -1 and use_lora:
+            model.disable_adapter()
+            print('disable_adapter')
 
 
         for parameter in linear_classifier.parameters():

@@ -334,6 +334,8 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
         #show_keys(classifier.state_dict())
     else:
         print('must train model!!')
+    
+    classifier.print_trainable_parameters()
 
     SOME_CLASSES = json.load(open(os.path.join(home_dir, LOCAL_FILE_STORE, "json/classes_pong.json"), "r"))
     #if True :
