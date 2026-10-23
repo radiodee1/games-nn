@@ -113,14 +113,18 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
         for name, module in model.named_modules():
             if isinstance(module, torch.nn.Linear):
                 print(name)
-                if lora_trim >= 0:
-                    target.append(name)
+                target.append(name)
+            else:
+                print('+', name, '+')
 
+        print(lora_trim, 'lora_trim')
         if lora_trim > 0:
             target_modules = target[- lora_trim:]
             print(target_modules)
         elif lora_trim == 0:
             target_modules = target
+        elif lora_trim == -1:
+            target_modules = target[-1: ]
 
         if use_lora:
 
@@ -130,8 +134,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
             else:
                 
-                if len(target_modules) == 0:
-                    target_modules = r".*linear|.*pooler\.cross_attention_block\.(xattn|mlp)\.(q|kv|fc1|fc2)|.*pooler\.blocks\.\d+\.(attn|mlp)\.(qkv|q|kv|query|key|value|proj|fc1|fc2)$"
+                #if len(target_modules) == 0 and lora_trim > -1:
+                #    target_modules = r".*linear|.*pooler\.cross_attention_block\.(xattn|mlp)\.(q|kv|fc1|fc2)|.*pooler\.blocks\.\d+\.(attn|mlp)\.(qkv|q|kv|query|key|value|proj|fc1|fc2)$"
                 print(target_modules)
 
                 peft_config = LoraConfig(
@@ -150,10 +154,6 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             #model_peft.print_trainable_parameters()
             model = model_peft
             
-        print(lora_trim, 'lora_trim')
-        if lora_trim == -1 and use_lora:
-            model.disable_adapter()
-            print('disable_adapter')
 
 
         for parameter in linear_classifier.parameters():
