@@ -29,13 +29,13 @@ save_checkpoint = False
 model = None
 model_peft = None
 use_lora = True
-lora_trim = 0
+lora_trim = 1 
 
 criterion = None
 optimizer = None
 optimizer_flag = False
 
-def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_key='vitl', foldername='train', lora_num=-1):
+def checkpoint_options(load_checkpoint_in=False, save_checkpoint_in=False, size_key='vitl', foldername='train', lora_num=1):
     global load_checkpoint, save_checkpoint, output_path, csv_output_pic_folder, csv_output_pic_filenumber
     global output_path_filenumber, pt_key, lora_trim
 
