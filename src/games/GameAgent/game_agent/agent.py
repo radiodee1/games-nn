@@ -90,6 +90,7 @@ class PongVjepa2Agent (PongAgent):
         self.meaning = [ 'wait', None, 'right.move.up', 'right.move.down' , None, None]
         self.agent ='PongNoFrameskip-v4' 
         self.prompt_string = ''
+        self.frame_skip = 1 
 
     def scrape(self, txt, replace=False):
         self.action_string = ''
