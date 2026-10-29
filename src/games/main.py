@@ -39,7 +39,7 @@ def parse():
     parser.add_argument('--sudden_death', default=-1, type=int, help='Set a sudden_death_score to integer value.')
     parser.add_argument('--model', default='qwen3-vl:2b', type=str, help='Set model for local LLMs. default is "qwen3-vl:2b"')
     parser.add_argument('--force', default='', type=str, help='Force which model class to use.')
-    parser.add_argument('--skip', default=1, type=int, help='Number of computer iterations to skip for each call to the LLM.')
+    parser.add_argument('--skip', default=4, type=int, help='Number of computer iterations to skip for each call to the LLM.')
     parser.add_argument('--q_len', default=3, type=int, help="Set queue length for video images.")
     parser.add_argument('--context_size', default=4096, type=int, help="Set context_size for memory.")
     parser.add_argument('--thinking', action='store_true', help="Do not disable thinking mode.")
