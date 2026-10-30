@@ -27,6 +27,8 @@ PYTHON_APP_ARRAY = [ i for i in ('uv run python -u ' + PYTHON_APP +' --model ' +
 TARGET_DIR = os.path.abspath("..")
 CSV_FOLDERS = [ 'train', 'train2', 'train3', 'train4']
 
+PYTHON_APP_ARRAY += ['--skip', '1']
+
 process = None
 output_queue = queue.Queue()
 process_lock = threading.Lock()

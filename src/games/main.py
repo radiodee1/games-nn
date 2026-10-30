@@ -63,6 +63,7 @@ def parse():
     parser.add_argument('--show_payload', action='store_true', help="Show payload")
     parser.add_argument('--foldername', type=str, default='train', help="store corpus to named folder.")
     parser.add_argument('--key', type=str, default='vitl', help='vjepa model key: vitl, vitg, 21vitl')
+    parser.add_argument('--lora', type=int, default=2, help='Use specified number of lora layers.')
     if os.getenv('GAME_LAUNCH_ARGS') != None:
         GAME_LAUNCH_ARGS = str(os.getenv('GAME_LAUNCH_ARGS'))
     launch_args = []
@@ -123,6 +124,7 @@ def parse():
     plugin_class.temperature = args.temperature
     plugin_class.top_p = args.top_p
     plugin_class.ram = args.ram
+    plugin_class.lora = args.lora
 
     plugin_class.repeat_action_probability = 0.0
 

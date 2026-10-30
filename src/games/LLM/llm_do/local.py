@@ -39,8 +39,13 @@ class Vjepa2Demo (DefaultLLM):
         pass 
 
     def do(self, image=None, context=None, text=None):
-        from notebooks.vjepa2_demo_cpu import run_sample_inference
-        x = run_sample_inference(self.key)
+        import notebooks.vjepa2_demo_cpu as vjepa2 
+        #from notebooks.vjepa2_demo_cpu import run_sample_inference
+        vjepa2.foldername = self.foldername
+        vjepa2.lora = self.lora
+        vjepa2.key = self.key
+        vjepa2.image_span = 1 
+        x = vjepa2.run_sample_inference(self.key)
         return x 
 
 class Vjepa2MT (DefaultLLM):

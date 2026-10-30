@@ -62,6 +62,7 @@ class DefaultLLM:
         self.foldername = 'train'
         self.use_short_path = True
         self.key = 'vitl'
+        self.lora = 2 
         self.inverse_size = 1 
         self.print('Default', model)
         pass
