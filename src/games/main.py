@@ -59,6 +59,7 @@ def parse():
     parser.add_argument('--temperature', default=-1, type=float, help="Set the temperature.")
     parser.add_argument('--top_p', default=-1, type=float, help="Set top_p. Use '0.0' to '1.0'. (Default 1.0)")
     parser.add_argument('--no_pic', action='store_true', help="Do not display picture from rom. Useful for gnome.")
+    parser.add_argument('--ram', action='store_true', help="Show ram in output.")
     parser.add_argument('--show_payload', action='store_true', help="Show payload")
     parser.add_argument('--foldername', type=str, default='train', help="store corpus to named folder.")
     parser.add_argument('--key', type=str, default='vitl', help='vjepa model key: vitl, vitg, 21vitl')
@@ -121,6 +122,7 @@ def parse():
     plugin_class.corpus_offset = args.corpus_offset
     plugin_class.temperature = args.temperature
     plugin_class.top_p = args.top_p
+    plugin_class.ram = args.ram
 
     plugin_class.repeat_action_probability = 0.0
 

@@ -70,6 +70,7 @@ class DefaultBare:
         self.action_string = ''
         self.frame_skip = 1
         self.repeat_action_probability = 0.0 
+        self.ram = False
         self.total = -1 
 
         self.prompt_string = ''
@@ -351,17 +352,21 @@ class DefaultPlugin (DefaultBare):
         if truncated:
             self.truncated = truncated
         #self.r_score += reward
-        #print(observation)
+        if self.ram:
+            print(observation)
         #print(info)
         pass 
 
     def init(self):
         super().init()
+        obs = 'rgb'
+        if self.ram:
+            obs = 'ram'
         if self.frame_skip != None and self.frame_skip >= 0:
-            self.env = gym.make(self.agent, render_mode=self.render_mode, frameskip=int(self.frame_skip), repeat_action_probability=self.repeat_action_probability)
+            self.env = gym.make(self.agent, render_mode=self.render_mode, frameskip=int(self.frame_skip), repeat_action_probability=self.repeat_action_probability, obs_type=obs)
             print('skip', self.frame_skip)
         else:
-            self.env = gym.make(self.agent, render_mode=self.render_mode)
+            self.env = gym.make(self.agent, render_mode=self.render_mode, obs_type=obs)
         pass 
 
     def reset(self):
