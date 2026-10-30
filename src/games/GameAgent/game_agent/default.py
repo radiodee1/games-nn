@@ -71,6 +71,7 @@ class DefaultBare:
         self.frame_skip = 1
         self.repeat_action_probability = 0.0 
         self.ram = False
+        self.observation = None
         self.total = -1 
 
         self.prompt_string = ''
@@ -352,8 +353,9 @@ class DefaultPlugin (DefaultBare):
         if truncated:
             self.truncated = truncated
         #self.r_score += reward
+        self.observation = observation
         if self.ram:
-            print(observation)
+            print(self.observation)
         #print(info)
         pass 
 
