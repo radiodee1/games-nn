@@ -57,6 +57,9 @@ class PongAgent( DefaultPlugin ):
             self.r_score += int(abs(self.reward))
         if self.reward < 0:
             self.l_score += int(abs(self.reward))
+
+        if self.ram:
+            print(self.observation[0])
         return x 
 
 class BreakoutAgent( DefaultPlugin ):
