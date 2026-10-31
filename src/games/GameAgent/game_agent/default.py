@@ -72,6 +72,7 @@ class DefaultBare:
         self.repeat_action_probability = 0.0 
         self.ram = False
         self.observation = None
+        self.clear_action = False
         self.total = -1 
 
         self.prompt_string = ''
@@ -346,17 +347,20 @@ class DefaultPlugin (DefaultBare):
         if surface != None:
             sys.exit()
         #print('----', self.action, '----')
+        if self.clear_action:
+            self.action = 0 ## <-- no-op
+
         observation, reward, terminated, truncated, info = self.env.step(int(self.action))
         self.reward = reward
         if terminated:
             self.terminated = terminated
         if truncated:
             self.truncated = truncated
-        #self.r_score += reward
         self.observation = observation
         if self.ram:
             print(self.observation)
-        #print(info)
+            pass 
+        
         pass 
 
     def init(self):
