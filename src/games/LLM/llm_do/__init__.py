@@ -1,6 +1,6 @@
 from .default import DefaultLLM
 from .remote import Oai, Gem, Mis, Anth 
-from .local import Ollama, OllamaImages, Vjepa2Demo, Vjepa2MT
+from .local import Ollama, OllamaImages, Vjepa2Demo, Vjepa2MT, Vjepa2RAM 
 
 whitelist = {
     'qwen3-vl:2b'   : 'Ollama',
@@ -17,7 +17,8 @@ whitelist = {
     'pixtral-large-2411'     : 'Mis',
     'claude-3-5-sonnet-20240620'    : 'Anth',
     'vjepa':       'Vjepa2Demo',
-    'vjepa-mt':     'Vjepa2MT'
+    'vjepa-mt':     'Vjepa2MT',
+    'vjepa-ram':    'Vjepa2RAM'
 }
 
 def whitelist_helper(model):

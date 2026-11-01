@@ -64,6 +64,7 @@ class DefaultLLM:
         self.key = 'vitl'
         self.lora = 2 
         self.inverse_size = 1 
+        self.ram_value = {}
         self.print('Default', model)
         pass
 
