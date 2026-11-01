@@ -112,7 +112,8 @@ class Vjepa2RAM (DefaultLLM):
         super().__init__(model, streaming, chat, visual, think, key)
         self.write_to_text = False  ## skip json output
         self.write_json_directory = 'workspace/VJEPA2_FILES/demo'
-        self.result = ''
+        self.result = '' 
+        self.last_ball_y = 0
         print('Vjepa2RAM')
         pass 
 
@@ -123,13 +124,14 @@ class Vjepa2RAM (DefaultLLM):
             print('ram_value exists')
             if 'ball_y' in self.ram_value and 'paddle_y' in self.ram_value:
                 print('keys exist')
-                if self.ram_value['ball_y'] > self.ram_value['paddle_y'] + 4:
+                if self.ram_value['ball_y'] > self.ram_value['paddle_y'] + 0 : #and self.last_ball_y - self.ram_value['ball_y'] <= 0:
                     print('move down')
                     x = 'right.move.down'
-                elif self.ram_value['ball_y'] < self.ram_value['paddle_y'] - 4:
+                elif self.ram_value['ball_y'] < self.ram_value['paddle_y'] - 0: # and self.last_ball_y - self.ram_value['ball_y'] >= 0:
                     print('move up')
                     x = 'right.move.up'
-        input(">") 
+                self.last_ball_y = self.ram_value['ball_y']
+        #input(">") 
         return x 
 
     def set_ram_value(self, rv):
