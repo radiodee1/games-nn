@@ -40,6 +40,14 @@ class PongAgent( DefaultPlugin ):
         )
         #self.prompt_string = "Describe the contents of this picture."
         self.meaning = [ 'control.move.wait', 'control.move.serve', 'control.move.up', 'control.move.down', None, None ]
+        self.index = {
+            'ball_x': 49,
+            'ball_y': 50,
+            'ball_m': 0,
+            'paddle_y': 51, #21,
+            'input': 0
+        }
+        # 8, 21, 49, 50, 51
 
     def start_sequence(self):
         self.action = 0
@@ -60,6 +68,15 @@ class PongAgent( DefaultPlugin ):
 
         if self.ram:
             print(self.observation[0])
+            print(self.observation[self.index['ball_x']], 'ball_x', self.index['ball_x'])
+            print(self.observation[self.index['ball_y']], 'ball_y', self.index['ball_y'])
+            print(self.observation[self.index['ball_m']], 'ball_m', self.index['ball_m'])
+            print(self.observation[self.index['paddle_y']], 'paddle_y', self.index['paddle_y'])
+            #print(self.observation[self.index['input']], 'input')
+            print(self.observation[8], 'mystery1', 8)
+            print(self.observation[21], 'mystery2', 21)
+            #print(self.observation[51], 'mystery3', 51)
+
         return x 
 
 class BreakoutAgent( DefaultPlugin ):
