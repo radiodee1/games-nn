@@ -132,7 +132,7 @@ def parse():
 
     plugin_class.key = args.key # "vitl"
 
-    if  plugin_class.no_llm <= 0 or plugin_class.make_corpus > -1:
+    if  plugin_class.no_llm <= 0 or plugin_class.make_corpus > -1 or plugin_class.ram:
         if model not in whitelist:
             print('model not in whitelist')
             #sys.exit()
@@ -253,7 +253,8 @@ if __name__ == "__main__":
 
                     if plugin_class.no_llm <= -1 or plugin_class.make_corpus > 0:
                         xx = model_class.do(image=z, context=None, text=m )
-                        model_class.set_ram_value(plugin_class.get_ram_value())
+                        if model_class.__class__.__name__ == 'Vjepa2RAM':
+                            model_class.set_ram_value(plugin_class.get_ram_value())
                     if plugin_class.no_llm > -1 and plugin_class.step_count >= plugin_class.no_llm :
                         sys.exit()
                     elif plugin_class.no_llm > -1:
