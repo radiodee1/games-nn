@@ -42,10 +42,13 @@ class PongAgent( DefaultPlugin ):
         self.meaning = [ 'control.move.wait', 'control.move.serve', 'control.move.up', 'control.move.down', None, None ]
         self.index = {
             'ball_x': 49,
-            'ball_y': 50,
-            'ball_m': 0,
+            'ball_y': 54,
+            'paddle_x': 46,
             'paddle_y': 51, #21,
-            'input': 0
+            'enemy_x': 45,
+            'enemy_y': 50,
+            'right_score': 14,
+            'left_score': 13 
         }
         # 8, 21, 49, 50, 51
 
@@ -67,16 +70,18 @@ class PongAgent( DefaultPlugin ):
             self.l_score += int(abs(self.reward))
 
         if self.ram:
-            print(self.observation[0])
+            #print(self.observation[0])
             print(self.observation[self.index['ball_x']], 'ball_x', self.index['ball_x'])
             print(self.observation[self.index['ball_y']], 'ball_y', self.index['ball_y'])
-            print(self.observation[self.index['ball_m']], 'ball_m', self.index['ball_m'])
+            #print(self.observation[self.index['ball_m']], 'ball_m', self.index['ball_m'])
             print(self.observation[self.index['paddle_y']], 'paddle_y', self.index['paddle_y'])
             #print(self.observation[self.index['input']], 'input')
-            print(self.observation[8], 'mystery1', 8)
-            print(self.observation[21], 'mystery2', 21)
+            #print(self.observation[8], 'mystery1', 8)
+            #print(self.observation[21], 'mystery2', 21)
             #print(self.observation[51], 'mystery3', 51)
-
+            for i in self.index:
+                self.ram_value[i] = int (self.observation[ self.index[i]])
+            print(self.ram_value)
         return x 
 
 class BreakoutAgent( DefaultPlugin ):

@@ -73,6 +73,7 @@ class DefaultBare:
         self.ram = False
         self.observation = None
         self.clear_action = False
+        self.ram_value = {}
         self.total = -1 
 
         self.prompt_string = ''
@@ -191,6 +192,9 @@ class DefaultBare:
             shutil.copy('pic/output_0.mp4', 'pic/' + self.foldername + '/output_' + i + '.mp4')
 
         pass 
+
+    def get_ram_value(self):
+        return self.ram_value
 
     def pygame_save(self, f):
         pass
