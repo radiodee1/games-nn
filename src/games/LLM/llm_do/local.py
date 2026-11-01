@@ -120,12 +120,16 @@ class Vjepa2RAM (DefaultLLM):
         #x = self.pygame_mechanical()
         x = 'wait'
         if len(self.ram_value) > 0:
+            print('ram_value exists')
             if 'ball_y' in self.ram_value and 'paddle_y' in self.ram_value:
+                print('keys exist')
                 if self.ram_value['ball_y'] > self.ram_value['paddle_y'] + 4:
+                    print('move down')
                     x = 'right.move.down'
                 elif self.ram_value['ball_y'] < self.ram_value['paddle_y'] - 4:
+                    print('move up')
                     x = 'right.move.up'
-            
+        input(">") 
         return x 
 
     def set_ram_value(self, rv):

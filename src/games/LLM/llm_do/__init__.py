@@ -26,8 +26,10 @@ def whitelist_helper(model):
         return 'OllamaImages'
     m = model[0:4]
     for i in whitelist:
-        #print(i, 'model')
-        if i.startswith(m):
+        if i not in whitelist:
+            if i.startswith(m):
+                return whitelist[i]
+        elif model == i:
             return whitelist[i]
 
 
