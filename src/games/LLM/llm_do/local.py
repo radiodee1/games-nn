@@ -107,3 +107,21 @@ class Vjepa2MT (DefaultLLM):
         pygame.quit()
         sys.exit()
 
+class Vjepa2RAM (DefaultLLM):
+    def __init__(self, model, streaming=False, chat=True, visual=True, think=False, key=None) -> None:
+        super().__init__(model, streaming, chat, visual, think, key)
+        self.write_to_text = False  ## skip json output
+        self.write_json_directory = 'workspace/VJEPA2_FILES/demo'
+        self.result = ''
+        print('Vjepa2RAM')
+        pass 
+
+    def do(self, image=None, context=None, text=None):
+        #x = self.pygame_mechanical()
+
+        #print(x , 'get_single_key here')
+        return ''
+
+    def set_ram_value(self, rv):
+        self.ram_value = rv 
+
