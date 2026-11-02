@@ -259,7 +259,7 @@ def load_lora_path(path=None):
             output_path_local = path
         else:
             output_path_local = output_path
-        if output_path_filenumber > 0:
+        if output_path_filenumber > 1:  ## <-- might be 0
             xstring = '0000000000'
             ystring = (xstring + str(highest_number(output_path_local)))[-5:]
 
@@ -268,11 +268,14 @@ def load_lora_path(path=None):
         j = output_path_local.split('/')[:-1]
         output_path_local = '/'.join(j)  + '/lora.' + i 
         g = glob.glob(output_path_local + '*')
+        print(g, highest_number(output_path_local), output_path_local, output_path_filenumber)
         if len(g) < 1:
             return None
         g.sort()
         if g[-1].endswith(str(highest_number(output_path_local))) or highest_number(output_path_local) == 0 :
             return g[-1]
+        if len(g) == 1:
+            return g[0]
     return None
 
 

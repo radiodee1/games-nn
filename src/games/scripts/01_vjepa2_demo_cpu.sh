@@ -4,4 +4,4 @@
 
 #conda activate vjepa2-310
 
-uv run python -m notebooks.vjepa2_demo_cpu
+uv run python -m notebooks.vjepa2_demo_cpu --key vitl --foldername train

@@ -63,6 +63,7 @@ choose_img = []
 change_hidden_dim = True
 args_foldername = 'train'
 args_lora = 1 
+args_frames = 4 
 home_dir = os.path.expanduser('~')
 LOCAL_FILE_STORE = 'workspace/VJEPA2_FILES/demo/'
 output_path_filenumber = 0 
@@ -258,7 +259,7 @@ def get_video( num=0 ):
         return None
     vr = VideoReader(filename)
     # choosing some frames here, you can define more complex sampling strategy
-    frame_idx = np.arange(0, 4, 1) ## 0, 60, 1
+    frame_idx = np.arange(0, args_frames, 1) ## 0, 60, 1
     #frame_idx = np.arange(0, 128, 2)
 
     video = vr.get_batch(frame_idx).asnumpy()
@@ -323,7 +324,9 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
     argmax_user = True
     print('classification_results')
 
+    print(output_path)
     lora_path = load_lora_path(output_path)
+    print(lora_path)
 
     if (lora_path is not None) :
         classifier = PeftModel.from_pretrained(classifier, lora_path , is_trainable=True)
@@ -416,7 +419,7 @@ def run_sample_inference(key=None):
         img_size = PT_FILENAME[pt_key][3] # hf_transform.crop_size["height"]  # E.g. 384, 256, etc.
         pass
 
-    print(img_size, 'height')
+    print(img_size, 'height', args_frames, 'frames')
     # Initialize the PyTorch model, load pretrained weights
     
     if pt_key == 'vitg' : #or pt_key == '21vitl' :
@@ -499,7 +502,8 @@ if __name__ == "__main__":
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
     parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", or "21vitl" ')
     parser.add_argument('--batch', type=int, default=2, help='choose batch size')
-    parser.add_argument('--lora', type=int, default=1, help='Use Lora.')
+    parser.add_argument('--lora', type=int, default=2, help='Use Lora.')
+    parser.add_argument('--frames', type=int, default=4, help='Use this many frames in each mp4.')
     args = parser.parse_args()
 
     if args.single:
@@ -522,6 +526,8 @@ if __name__ == "__main__":
     pt_key = args.key 
 
     args_lora = args.lora
+
+    args_frames = args.frames
 
     checkpoint_options(args.load_checkpoint, args.save_checkpoint, pt_key, args_foldername, args_lora)
     x = run_sample_inference(args.key)
