@@ -158,6 +158,7 @@ def parse():
         model_class.foldername = args.foldername
         model_class.key = args.key
         model_class.inverse_size = args.inverse_size
+        model_class.video = args.video
 
         temp_path = os.path.join(os.getcwd(), 'pic', args.foldername )
         print(temp_path)

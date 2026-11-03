@@ -45,6 +45,7 @@ class Vjepa2Demo (DefaultLLM):
         vjepa2.lora = self.lora
         vjepa2.key = self.key
         vjepa2.image_span = 1 
+        vjepa2.args_frames = self.video 
         x = vjepa2.run_sample_inference(self.key)
         return x 
 

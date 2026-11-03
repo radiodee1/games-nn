@@ -65,6 +65,7 @@ class DefaultLLM:
         self.lora = 2 
         self.inverse_size = 1 
         self.ram_value = {}
+        self.video = 4 
         self.print('Default', model)
         pass
 

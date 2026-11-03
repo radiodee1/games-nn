@@ -55,7 +55,7 @@ class DefaultBare:
         self.stream_requests = False
         self.stream_openai = False 
         self.scrape_general = False
-        self.video = False
+        self.video = False ## <-- is this ever used??
         self.double_arrow = False
         self.use_hinting = False
         self.image_series = False
