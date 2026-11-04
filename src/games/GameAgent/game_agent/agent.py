@@ -84,6 +84,11 @@ class PongAgent( DefaultPlugin ):
             print(self.ram_value)
         return x 
 
+    def image_save(self, f):
+        if len(self.ram_value) > 0 and 'ball_x' in self.ram_value and self.ram_value['ball_x'] < 128:
+            return False
+        x = super().image_save(f)
+
 class BreakoutAgent( DefaultPlugin ):
 
     def __init__(self, mode="rgb_array", inverse_size=4, show_image=True) -> None:

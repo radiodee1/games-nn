@@ -197,10 +197,11 @@ class DefaultBare:
         return self.ram_value
 
     def pygame_save(self, f):
+        return True
         pass
 
     def image_save(self, filename):
-        self.pygame_save(filename)
+        return self.pygame_save(filename)
         pass
 
     def make_message(self) -> str:
@@ -391,12 +392,13 @@ class DefaultPlugin (DefaultBare):
         pass 
 
     def image_save(self, filename):
-        self.pygame_save(filename)
+        return self.pygame_save(filename)
         pass 
 
     def pygame_save(self, f):
+        saved = False
         if self.render_mode != 'rgb_array':
-            return
+            return saved
         r = self.env.render()
         surface = pygame.surfarray.make_surface(r)
         if True:
@@ -404,14 +406,14 @@ class DefaultPlugin (DefaultBare):
             surface = pygame.transform.flip(surface, True, False)
         surface = pygame.transform.scale_by(surface, 4 // self.smaller )
         pygame.image.save(surface, f)
-
+        saved = True
         if self.show_image:
             #print(f, 'cv2')
             frame_bgr = cv2.cvtColor(r, cv2.COLOR_RGB2BGR)
             cv2.namedWindow('Games', cv2.WINDOW_GUI_NORMAL)
             cv2.imshow('Games', frame_bgr)
             cv2.waitKey(1)
-
+        return saved
         pass 
     
     def no_description(self):
