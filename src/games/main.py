@@ -197,7 +197,7 @@ if __name__ == "__main__":
         num = 0
         er = 0
         last_code = 200 
-        saved = False
+        saved = True
 
         while True:
             if pluginraw in pygamelist or pluginraw == '':
@@ -236,12 +236,13 @@ if __name__ == "__main__":
                     #plugin_class.pygame_save(f)
                     saved = plugin_class.image_save(f)
 
+
                     if int(img) > plugin_class.small_test and plugin_class.small_test > -1 :
                         sys.exit()
 
                     z = plugin_class.encode_image_to_base64(f)
                     
-                    if plugin_class.video > 0:
+                    if plugin_class.video > 0 and (saved or model_class.__class__.__name__ is not 'Vjepa2RAM'):
                         plugin_class.prune_png(plugin_class.video)
                         plugin_class.convert_video()
                         if plugin_class.make_corpus > 0:
@@ -287,10 +288,10 @@ if __name__ == "__main__":
                     if model_class.__class__.__name__ == 'Vjepa2RAM':
                         print('saved Vjepa2RAM', saved)
 
-                    if saved or model_class.__class__.__name__ != 'Vjepa2RAM':
+                    if saved or model_class.__class__.__name__ is not 'Vjepa2RAM':
                         plugin_class.step_count += 1
+                        plugin_class.stats(True)
                     plugin_class.message = ''
-                    plugin_class.stats(True)
 
                     if plugin_class.step_count >= plugin_class.total and plugin_class.total > -1 :
                         sys.exit()

@@ -73,12 +73,8 @@ class PongAgent( DefaultPlugin ):
             #print(self.observation[0])
             print(self.observation[self.index['ball_x']], 'ball_x', self.index['ball_x'])
             print(self.observation[self.index['ball_y']], 'ball_y', self.index['ball_y'])
-            #print(self.observation[self.index['ball_m']], 'ball_m', self.index['ball_m'])
             print(self.observation[self.index['paddle_y']], 'paddle_y', self.index['paddle_y'])
-            #print(self.observation[self.index['input']], 'input')
-            #print(self.observation[8], 'mystery1', 8)
-            #print(self.observation[21], 'mystery2', 21)
-            #print(self.observation[51], 'mystery3', 51)
+
             for i in self.index:
                 self.ram_value[i] = int (self.observation[ self.index[i]])
             print(self.ram_value)
@@ -88,6 +84,7 @@ class PongAgent( DefaultPlugin ):
         if len(self.ram_value) > 0 and 'ball_x' in self.ram_value and self.ram_value['ball_x'] < 128:
             return False
         x = super().image_save(f)
+        return x 
 
 class BreakoutAgent( DefaultPlugin ):
 
