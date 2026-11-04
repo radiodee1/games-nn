@@ -39,7 +39,7 @@ os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 PT_FILENAME = {
     'vitl': ['ssv2-vitl-16x2x3.pt',   'facebook/vjepa2-vitl-fpc16-256-ssv2', 'vitl.pt' , 256],
     'vitg': ['ssv2-vitg-384-64x2x3.pt', 'facebook/vjepa2-vitg-fpc64-384', 'vitg-384.pt', 384 ],
-    '21vitl': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 384],
+    '21vitl': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 384],
     '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384]
 
 }
@@ -391,7 +391,7 @@ def run_sample_inference(key=None):
         hidden_dim = 1024 
 
     if pt_key == "21vitl" and change_hidden_dim:
-        hidden_dim = 1408 
+        hidden_dim = 1024 
 
     # HuggingFace model repo name
     hf_model_name = PT_FILENAME[pt_key][1] # 
@@ -441,7 +441,7 @@ def run_sample_inference(key=None):
     elif  pt_key == '21vitl': ## <--  21vitl is not working ...
         #model_pt = torch.hub.load('facebookresearch/vjepa2', 'vjepa2_1_vit_large_384', token=os.environ['HF_TOKEN'])
         #model_pt = torch.hub.load('facebookresearch/vjepa2', 'vjepa2_preprocessor')
-        model_pt = vit_giant(img_size=(img_size, img_size),  num_frames=batch_size)
+        model_pt = vit_large_rope(img_size=(img_size, img_size),  num_frames=batch_size)
         print(model_pt.embed_dim, hidden_dim, 'embed_dim')
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
