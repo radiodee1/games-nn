@@ -20,14 +20,14 @@ CSV_PATH = os.path.expanduser('~') + "/workspace/VJEPA2_FILES/demo/pic/"
 PNG_FILE = os.path.abspath("../pic/figure_0.png")
 PYTHON_APP = os.path.abspath("../main.py")  #"notebooks.vjepa2_demo_cpu" 
 KEY_VALUE = 'vitl'
-VIDEO_VALUE = '4'
+VIDEO_VALUE = '8'
 PLUGIN_VALUE = 'ssv'
 MODEL_VALUE = 'vjepa'
 PYTHON_APP_ARRAY = [ i for i in ('uv run python -u ' + PYTHON_APP +' --model ' + MODEL_VALUE + ' --plugin ' + PLUGIN_VALUE + ' --inverse_size 4 --video ' + VIDEO_VALUE + ' --no_pic --key ' + KEY_VALUE).split(' ') ]
 TARGET_DIR = os.path.abspath("..")
 CSV_FOLDERS = [ 'train', 'train2', 'train3', 'train4']
 
-PYTHON_APP_ARRAY += ['--skip', '1', '--frames', '8']
+PYTHON_APP_ARRAY += ['--skip', '1']
 
 process = None
 output_queue = queue.Queue()
