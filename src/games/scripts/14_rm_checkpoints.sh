@@ -6,6 +6,10 @@ rm lora.vjepa2* -fr
 
 rm vjepa2_vitl* -fr
 
+rm vjepa2_21vitl* -fr
+
+rm vjepa2_21vitg* -fr
+
 rm ./pic/train/*.csv ./pic/train2/*.csv ./pic/train3/*.csv ./pic/train4/*.csv -fr
 
 echo "start train over again."
