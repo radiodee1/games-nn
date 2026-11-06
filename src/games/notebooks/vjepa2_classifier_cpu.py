@@ -217,7 +217,7 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
     train_loss_past.append(round(epoch_train_loss, 3))
 
     print('past train_loss', train_loss_past )
-    if save_checkpoint:
+    if save_checkpoint or True:
         save_simple(linear_classifier.state_dict(), optimizer.state_dict())
         save_lora(model)
 
