@@ -19,7 +19,7 @@ app = Flask(__name__)
 CSV_PATH = os.path.expanduser('~') + "/workspace/VJEPA2_FILES/demo/pic/"
 PNG_FILE = os.path.abspath("../pic/figure_0.png")
 PYTHON_APP = os.path.abspath("../main.py")  #"notebooks.vjepa2_demo_cpu" 
-KEY_VALUE = 'vitl'
+KEY_VALUE = '21vitl'
 VIDEO_VALUE = '8'
 PLUGIN_VALUE = 'ssv'
 MODEL_VALUE = 'vjepa'
@@ -111,7 +111,8 @@ def graph(foldername):
             x,
             y,
             marker="o",
-            linewidth=2
+            linewidth=2,
+            ms=3 
         )
 
         ax.set_ylabel('Loss')
