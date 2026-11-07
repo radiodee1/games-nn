@@ -1,3 +1,3 @@
 #!/bin/bash
 
-uv run python -m notebooks.vjepa2_demo_cpu --image_span 5000 --save_checkpoint --key vitl --foldername train2 --lora 2 --frames 8
+uv run python -m notebooks.vjepa2_demo_cpu --image_span 5000 --save_checkpoint --key 21vitg --foldername train2 --lora 2 --frames 8
