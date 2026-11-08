@@ -46,16 +46,6 @@ The AI seems to be able to return the ball once if the serve is to its side. Whe
 
 The overall time of gameplay seemed to go up when the model was switched from gpt-4o-mini to gpt-5.2. This is encouraging. It says to me that improvements can still be made.
 
-### `--video_openai` setting 
-
-The '--video_openai' setting takes it's number of images from the '--q_len' parameter. The idea is to give the visual images to the model in a way close to how it expects to receive video. Maybe it will work better with these provisions. Note also that in the code the 'detail' parameter is set to 'high' for each image.
-
-| Date | Time | Winner | Model | Serves | Sudden Death | Steps | Elapsed Time | Strip Size | Context Size | Threshold |
-|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|:---:|
-| 02/02/26 | 1:11pm | Computer | gpt-5.2 | 3 | 2 | 270 | 3:47 | 0* | 0 | 50 |
-
-'*'-The 'strip_size' here is 0, but three images are used by the model to simulate video using the '--video_openai' setting. The 3 images are shown to the model as if they were recorded as video. It's hoped that by putting them in this format the results will be better. Only one run is shown here.
-
 ### Striping The Paddles 
 
 I have tried to make the paddles more visible. I make them two-colored now. The computer paddle is one combination, and the AI paddle is a different combination. They do not look exactly the same.
