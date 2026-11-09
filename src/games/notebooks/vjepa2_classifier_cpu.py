@@ -112,10 +112,10 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
         target_modules = []
         for name, module in model.named_modules():
             if isinstance(module, torch.nn.Linear):
-                print(name)
+                print('+', name)
                 target.append(name)
             else:
-                print('+', name, '+')
+                print('|', name)
 
         print(lora_trim, 'lora_trim')
         if lora_trim > 0:
