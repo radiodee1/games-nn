@@ -60,7 +60,7 @@ We are using a computer with no gpu, and our batch size is 2 images. The trainin
 
 Because our training takes so long, we don't expect exemplary results. We are using a laptop with nothing more than a CPU to do our initial testing. The training is very slow and the laptop heats up during the testing. We are fighting with time and temperature to complete this training. In the future we would like to train on a platform like `runpod` to see if our demo works.
 
-## Training Data 
+## Training Data - Mechanical Turk 
 
 Below are some numbered steps for generating training data. Training data is important. Here I've tried to describe a good way to generate lots of mp4 video.
 
@@ -74,6 +74,19 @@ Below are some numbered steps for generating training data. Training data is imp
 You may want to generate more training data. If so, move the files you just edited from the `train` folder to one of the folders `train2`, `train3`, or `train4`. Then go through the process above again to re-populate the `train` folder. Remember, always keep the json file with the mp4 files. The goal is to use all the training folders sequentially when the training is being done. Because the train script puts the training data in the `train` folder every time it is run, special care has to be taken to save the mp4 files after each run of `./13_corpus_1000_mt.sh`. 
 
 Bye the way, in `./13_corpus_1000_mt.sh` the 'mt' in the title stands for 'Mechanical Turk'. There is a script that does something similar using 'AI' to control the right paddle. That script is  called `./12_corpus_1000_ai.sh`.
+
+## Training Data - Automated 
+
+There is a script in the 'scripts' folder called `./12_corpus_1000_ram.sh`. This file can build training sets for the pong game and vjepa2 without constant human interaction. Note the contents of the file:
+
+> uv run ./main.py --model vjepa-ram --plugin ssv --sudden_death 2 --context_size 0 --image_strip -1 --q_len 3 --video 8 --thinking --stream --inverse_size 4 --make_corpus 1000 --foldername train --ram --skip 1
+
+Some of the python runtime arguments can be changed to modify the output of the script. The script uses pong's ram output to determine things like 'ball position' and 'paddle position' to accumulate images that can be used to train this sort of model. Note the overview below.
+
+1. The paddle height is compared with the ball height. If the ball is higher than the paddle, the paddle is told to move up. If the ball is lower than the paddle, the paddle is told to move down.
+2. If the ball is heading to the left paddle, do not record the frames that show the ball traveling. In practice, whenever the ball is on the left side of the screen, ignore the images. 
+
+Since we have no proof that the training set works, this system may be modified in the future. Generating samples this way is very fast.
 
 ## Follow this link to the original 'vjepa2' project.
 
