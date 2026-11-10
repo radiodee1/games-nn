@@ -91,3 +91,7 @@ Since we have no proof that the training set works, this system may be modified 
 ## Follow this link to the original 'vjepa2' project.
 
 https://github.com/facebookresearch/vjepa2
+
+## Follow this link to the PCA Visualization project.
+
+https://github.com/Tsunami-kun/vjepa2.1-pca
