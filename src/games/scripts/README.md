@@ -73,7 +73,7 @@ Below are some numbered steps for generating training data. Training data is imp
 
 You may want to generate more training data. If so, move the files you just edited from the `train` folder to one of the folders `train2`, `train3`, or `train4`. Then go through the process above again to re-populate the `train` folder. Remember, always keep the json file with the mp4 files. The goal is to use all the training folders sequentially when the training is being done. Because the train script puts the training data in the `train` folder every time it is run, special care has to be taken to save the mp4 files after each run of `./13_corpus_1000_mt.sh`. 
 
-Bye the way, in `./13_corpus_1000_mt.sh` the 'mt' in the title stands for 'Mechanical Turk'. There is a script that does something similar using 'AI' to control the right paddle. That script is  called `./12_corpus_1000_ai.sh`.
+Bye the way, in `./13_corpus_1000_mt.sh` the 'mt' in the title stands for 'Mechanical Turk'.
 
 ## Training Data - Automated 
 
@@ -83,7 +83,7 @@ There is a script in the 'scripts' folder called `./12_corpus_1000_ram.sh`. This
 
 Some of the python runtime arguments can be changed to modify the output of the script. The script uses pong's ram output to determine things like 'ball position' and 'paddle position' to accumulate images that can be used to train this sort of model. Note the overview below.
 
-1. The paddle height is compared with the ball height. If the ball is higher than the paddle, the paddle is told to move up. If the ball is lower than the paddle, the paddle is told to move down.
+1. The right paddle height is compared with the ball height. If the ball is higher than the paddle, the paddle is told to move up. If the ball is lower than the paddle, the paddle is told to move down.
 2. If the ball is heading to the left paddle, do not record the frames that show the ball traveling. In practice, whenever the ball is on the left side of the screen, ignore the images. 
 
 Since we have no proof that the training set works, this system may be modified in the future. Generating samples this way is very fast.
