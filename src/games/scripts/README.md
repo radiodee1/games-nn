@@ -98,15 +98,15 @@ We could assume, if the pca output suggests it, that a model is suited to a task
 
 Large 
 
-![Large](/pics/pca-large.png)
+![Large](/pic/pca-large.png)
 
 Giant
 
-![Giant](/pics/pca-giant.png)
+![Giant](/pic/pca-giant.png)
 
 Gigantic
 
-![Gigantic](/pics/pca-gigantic.png)
+![Gigantic](/pic/pca-gigantic.png)
 
 ## Follow this link to the original 'vjepa2' project.
 
