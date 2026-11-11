@@ -96,7 +96,7 @@ We could assume, if the pca output suggests it, that a model is suited to a task
 
 ## vjepa2.1-pca Images 
 
-`vjepa2.1-pca` is available on github from a separate repository. It might be that the detail in the 'gigantic' images is more detailed than the 'large' or 'giant' images. On the other hand, it may be that the detail from all three images is very similar, and these images don't recommend which model should be used.
+`vjepa2.1-pca` is available on github from a separate repository. It might be that the detail in the 'gigantic' images is more precise than the 'large' or 'giant' images. On the other hand, it may be that the detail from all three images is very similar, and these images don't recommend which model should be used.
 
 #### Large 
 
