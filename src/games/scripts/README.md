@@ -96,6 +96,8 @@ We could assume, if the pca output suggests it, that a model is suited to a task
 
 ## vjepa2.1-pca Images 
 
+`vjepa2.1-pca` is available on github from a separate repository. It might be that the detail in the 'gigantic' images is more detailed than the 'large' or 'giant' images.
+
 #### Large 
 
 ![Large](/pic/pca-large.png)
