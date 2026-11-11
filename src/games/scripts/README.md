@@ -88,6 +88,16 @@ Some of the python runtime arguments can be changed to modify the output of the 
 
 Since we have no proof that the training set works, this system may be modified in the future. Generating samples this way is very fast.
 
+## Principle Component Analysis
+
+There is a technique called `Principle Component Analysis` that allows for the visualization of input images before the first vjepa2 models. It shows colorized images from the part of the vjepa2 project that contain the 'World Model'. This is the first of the two requisite models, the one that is not trained in the pong experiments here. The vjepa2 project has models trained in different sizes which act as the first part of every operation, and another group of trained models which decode the first model's output and perform some particular task. This task could be a classification task or a task related to some sort of test set. For this purpose there is a repository called `vjepa2.1-pca`. Using this repo, visualization of the model's understanding of an input image can be judged, if only partly.
+
+We could assume, if the pca output suggests it, that a model is suited to a task. We cannot be sure. We might be able to decide if a certain model is not appropriate for a task. Below will be a group of images where suitability might be detected. Notes on this suitability will accompany these images. The sizes of the models range between small and gigantic.
+
+## vjepa2.1-pca Images 
+
+
+
 ## Follow this link to the original 'vjepa2' project.
 
 https://github.com/facebookresearch/vjepa2
