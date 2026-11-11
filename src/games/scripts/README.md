@@ -96,7 +96,17 @@ We could assume, if the pca output suggests it, that a model is suited to a task
 
 ## vjepa2.1-pca Images 
 
+Large 
 
+![Large](/pics/pca-large.png)
+
+Giant
+
+![Giant](/pics/pca-giant.png)
+
+Gigantic
+
+![Gigantic](/pics/pca-gigantic.png)
 
 ## Follow this link to the original 'vjepa2' project.
 
