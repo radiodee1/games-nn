@@ -9,14 +9,12 @@ cd ~/workspace/VJEPA2_FILES/demo
 #wget https://dl.fbaipublicfiles.com/vjepa2/evals/ssv2-vitl-16x2x3.pt
 
 #wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitl_dist_vitG_384.pt ## <-- for 21vitg option
-wget https://dl.fbaipublicfiles.com/vjepa2/evals/ssv2-vitg-384-64x2x3.pt
+wget https://dl.fbaipublicfiles.com/vjepa2/evals/ssv2-vitg-384-64x2x3.pt --no-check-certificate
 
 #wget https://dl.fbaipublicfiles.com/vjepa2/vitg-384.pt
-wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitg_384.pt
+wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitg_384.pt --no-check-certificate
 
-wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt
-
-#cd ~/workspace/VJEPA2_FILES/demo/pic/train
+wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt --no-check-certificate
 
 hf download DLiebman/pong-8frame-train --repo-type dataset --local-dir ~/workspace/VJEPA2_FILES/demo/pic/train
 
