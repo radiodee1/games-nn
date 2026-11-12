@@ -14,6 +14,8 @@ wget https://dl.fbaipublicfiles.com/vjepa2/evals/ssv2-vitg-384-64x2x3.pt
 #wget https://dl.fbaipublicfiles.com/vjepa2/vitg-384.pt
 wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitg_384.pt
 
+wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt
+
 #cd ~/workspace/VJEPA2_FILES/demo/pic/train
 
 hf download DLiebman/pong-8frame-train --repo-type dataset --local-dir ~/workspace/VJEPA2_FILES/demo/pic/train
