@@ -85,6 +85,7 @@ Some of the python runtime arguments can be changed to modify the output of the 
 
 1. The right paddle height is compared with the ball height. If the ball is higher than the paddle, the paddle is told to move up. If the ball is lower than the paddle, the paddle is told to move down.
 2. If the ball is heading to the left paddle, do not record the frames that show the ball traveling. In practice, whenever the ball is on the left side of the screen, ignore the images. 
+3. For each file generated, an entry in a `json` file is made showing what direction the right paddle should go in. This `json` file is saved in the same directory as the individual `.mp4` files. The values in the file can be one of '0', '1', or '2'. That's 'wait-no-op', 'go-up', and 'go-down'.
 
 Since we have no proof that the training set works, this system may be modified in the future. Generating samples this way is very fast.
 
