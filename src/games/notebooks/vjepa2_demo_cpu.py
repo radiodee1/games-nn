@@ -17,7 +17,7 @@ import torch.nn as nn
 import src.datasets.utils.video.transforms as video_transforms
 import src.datasets.utils.video.volume_transforms as volume_transforms
 from src.models.attentive_pooler import AttentiveClassifier
-from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant
+from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
 
 from .vjepa2_classifier_cpu import  train_simple, show_shape, checkpoint_options, show_keys, eval_simple, load_lora_path, highest_number
 import argparse
@@ -40,7 +40,8 @@ PT_FILENAME = {
     'vitl': ['ssv2-vitl-16x2x3.pt',   'facebook/vjepa2-vitl-fpc16-256-ssv2', 'vitl.pt' , 256],
     'vitg': ['ssv2-vitg-384-64x2x3.pt', 'facebook/vjepa2-vitg-fpc64-384', 'vitg-384.pt', 384 ],
     '21vitl': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 384],
-    '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384]
+    '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384],
+    '21vitG': ['ssv2-vitg-384-64x2x3.pt', '', 'vjepa2_1_vitG_384.pt', 384]
 
 }
 pt_key = 'vitl'
@@ -393,6 +394,9 @@ def run_sample_inference(key=None):
     if pt_key == "21vitl" and change_hidden_dim:
         hidden_dim = 1024 
 
+    if pt_key == '21vitG' and change_hidden_dim:
+        hidden_dim = 1408 # 1664 # 1408
+
     # HuggingFace model repo name
     hf_model_name = PT_FILENAME[pt_key][1] # 
     file_pattern = os.path.join(os.path.expanduser('~'), LOCAL_FILE_STORE, 'pic/' + args_foldername + '/output_0*.mp4')
@@ -439,10 +443,12 @@ def run_sample_inference(key=None):
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
     elif  pt_key == '21vitl': ## <--  21vitl is not working ...
-        #model_pt = torch.hub.load('facebookresearch/vjepa2', 'vjepa2_1_vit_large_384', token=os.environ['HF_TOKEN'])
-        #model_pt = torch.hub.load('facebookresearch/vjepa2', 'vjepa2_preprocessor')
         model_pt = vit_large_rope(img_size=(img_size, img_size),  num_frames=batch_size)
         print(model_pt.embed_dim, hidden_dim, 'embed_dim')
+        model_pt.to(device).eval()
+        load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
+    elif pt_key == '21vitG':
+        model_pt = vit_gigantic_xformers(img_size=(img_size, img_size), num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
 

@@ -187,14 +187,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
     else:
         print('not optimizer init')
 
-    #pretrained_dict = model.state_dict()
-
-    #model.load_state_dict(pretrained_dict, strict=False)
-
-    #show_shape(pretrained_dict, 'linear.weight')
-    #show_shape(pretrained_dict, 'linear.bias')
-
-    model.train()
+    
+    #model.eval() # train() ## <-- must not specify bc of peft
     linear_classifier.train()
 
     train_loss = 0.0
