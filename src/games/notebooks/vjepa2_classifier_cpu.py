@@ -95,7 +95,7 @@ def show_keys(in_dict):
 
 
 def train_simple(model_input, linear_classifier, out_patch_features_pt):
-    global train_loss, train_loss_past, criterion, optimizer, optimizer_flag, model_peft, model, output_path, lora_trim
+    global train_loss, train_loss_past, criterion, optimizer, optimizer_flag, model_peft, model, output_path, lora_trim, use_lora 
 
     print('train_simple')
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -123,6 +123,7 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             print(target_modules)
         elif lora_trim == 0:
             target_modules = target
+            use_lora = False
         elif lora_trim == -1:
             target_modules = target[-1: ]
 
@@ -160,7 +161,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             if lora_trim > -1 or True:
                 parameter.requires_grad = True
 
-        model.print_trainable_parameters()
+        if use_lora:
+            model.print_trainable_parameters()
 
         criterion = nn.CrossEntropyLoss()
         
@@ -213,7 +215,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
     print('past train_loss', train_loss_past )
     if save_checkpoint or True:
         save_simple(linear_classifier.state_dict(), optimizer.state_dict())
-        save_lora(model)
+        if use_lora:
+            save_lora(model)
 
     return model
 
