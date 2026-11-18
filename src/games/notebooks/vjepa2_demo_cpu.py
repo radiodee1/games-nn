@@ -35,7 +35,6 @@ IMAGENET_DEFAULT_STD = (0.229, 0.224, 0.225)
 os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 #print(os.environ["HF_TOKEN"])
 
-#facebook/vjepa2-vitl-fpc64-256 #vjepa2_1_vitg_384.pt
 PT_FILENAME = {
     'vitl': ['ssv2-vitl-16x2x3.pt',   'facebook/vjepa2-vitl-fpc16-256-ssv2', 'vitl.pt' , 256],
     'vitg': ['ssv2-vitg-384-64x2x3.pt', 'facebook/vjepa2-vitg-fpc64-384', 'vitg-384.pt', 384 ],
@@ -506,7 +505,7 @@ if __name__ == "__main__":
     parser.add_argument('--foldername', type=str, default='train', help='Use "name" as folder for datasets.')
     parser.add_argument('--testset', action='store_true', help='use data for test set/evaluation.')
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
-    parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", or "21vitl" ')
+    parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", "21vitl", or "21vitg" ')
     parser.add_argument('--batch', type=int, default=2, help='choose batch size')
     parser.add_argument('--lora', type=int, default=2, help='Use Lora.')
     parser.add_argument('--frames', type=int, default=4, help='Use this many frames in each mp4.')
