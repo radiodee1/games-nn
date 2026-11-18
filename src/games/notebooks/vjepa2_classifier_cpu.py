@@ -122,7 +122,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             target_modules = target[- lora_trim:]
             print(target_modules)
         elif lora_trim == 0:
-            target_modules = target
+            #target_modules = target
+            target_modules = []
             use_lora = False
         elif lora_trim == -1:
             target_modules = target[-1: ]
@@ -158,8 +159,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
 
         for parameter in linear_classifier.parameters():
-            if lora_trim > -1 or True:
-                parameter.requires_grad = True
+            #if lora_trim > -1 or True:
+            parameter.requires_grad = True
 
         if use_lora:
             model.print_trainable_parameters()
