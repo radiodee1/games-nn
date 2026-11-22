@@ -1,5 +1,5 @@
 # games-llm
-Pong and Random LLM/NN Stuff - Large Language Models and other Neural Network projects.
+Pong and Random LLM/NN Stuff - Some Large Language Models and other Neural Network projects.
 
 ### Images from PONG
 
