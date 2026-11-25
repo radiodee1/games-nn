@@ -1,5 +1,5 @@
 [project]
-name = "games-llm"
+name = "games-nn"
 version = "0.1.0"
 description = "Pong and Random LLM Stuff"
 readme = "README.md"

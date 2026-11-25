@@ -435,7 +435,7 @@ wheels = [
 ]
 
 [[package]]
-name = "games-llm"
+name = "games-nn"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [
