@@ -264,6 +264,8 @@ def get_video( num=0 ):
 
     video = vr.get_batch(frame_idx).asnumpy()
     
+    print('video shape', video.shape)
+
     if use_pil:
         frame = video[0]
         Image.fromarray(frame).save("./pic/video_frame_0.png")

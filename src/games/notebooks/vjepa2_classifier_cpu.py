@@ -223,6 +223,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
 def eval_simple(model, linear_classifier, out_patch_features_pt):
 
+    ### This section needs development. Does not work as written ###
+
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     criterion = nn.CrossEntropyLoss()
 
