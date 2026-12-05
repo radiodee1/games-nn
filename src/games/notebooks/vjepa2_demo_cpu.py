@@ -393,19 +393,6 @@ def run_sample_inference(key=None):
     hidden_dim = 1408
     ssv2_dim = old_num_classes
 
-    """
-    if (pt_key == 'vitl' ) and change_hidden_dim:
-        hidden_dim = 1024 
-
-    if pt_key == "21vitl" and change_hidden_dim:
-        hidden_dim = 1024 
-
-    if pt_key == '21vitG' and change_hidden_dim:
-        hidden_dim = 1664 # 1664 # 1408
-
-    if pt_key == '21vitg' and change_hidden_dim:
-        hidden_dim = 1408
-    """
 
     img_size = PT_FILENAME[pt_key][3] 
 
