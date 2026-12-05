@@ -6,6 +6,8 @@ import subprocess
 import copy
 import random
 import glob
+import sys
+import importlib
 
 import numpy as np
 import torch
@@ -26,6 +28,7 @@ import argparse
 from dotenv import load_dotenv
 from peft import PeftModel 
 from PIL import Image 
+from pathlib import Path
 
 user_env = os.path.expanduser('~') + '/.llm.env'
 load_dotenv(user_env)
@@ -75,6 +78,20 @@ skip_huggingface = True
 use_lora = True
 use_pil = False
 linear_classifier = None
+
+vit_large_rope = None
+vit_giant_xformers_rope = None
+vit_large_rope = None
+vit_giant_xformers = None
+vit_large = None
+vit_giant_rope  = None
+vit_giant = None
+vit_gigantic_xformers = None
+VideoReader = None
+video_transforms = None
+volume_transforms = None
+AttentiveClassifier = None
+
 
 encoder_flag = False
 eval_flag = False
@@ -512,20 +529,24 @@ def resolve_vjepa_root(vjepa_root: Path | None) -> Path:
     candidates.append(Path.cwd() / "vjepa2")
     candidates.append(Path(__file__).resolve().parents[4] / "vjepa2")
 
+    print(candidates, sys.path, 'path')
     for candidate in candidates:
         if candidate is None:
             continue
         candidate = candidate.expanduser().resolve()
         if (candidate / "src").exists():
+            print(candidate)
             return candidate
 
     raise FileNotFoundError(
         "Could not locate the upstream vjepa2 repository. Pass --vjepa-root or set VJEPA2_ROOT."
     )
 
-def bootstrap_vjepa_imports(vjepa_root: Path) -> UpstreamModules:
-    """Import the modules that stay owned by the upstream repository."""
-
+def bootstrap_vjepa_imports(vjepa_root: Path): 
+    
+    global VideoReader, video_transforms, volume_transforms, AttentiveClassifier
+    global vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+ 
     if str(vjepa_root) not in sys.path:
         sys.path.insert(0, str(vjepa_root))
 
@@ -534,6 +555,20 @@ def bootstrap_vjepa_imports(vjepa_root: Path) -> UpstreamModules:
     import src.datasets.utils.video.volume_transforms as volume_transforms
     from src.models.attentive_pooler import AttentiveClassifier
     from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+    print('import')
+
+    vit_large_rope = getattr( importlib.import_module('src.models.vision_transformer'),'vit_large_rope')
+    vit_giant_xformers_rope = getattr( importlib.import_module('src.models.vision_transformer'),'vit_giant_xformers_rope')
+ 
+    vit_giant_xformers = getattr( importlib.import_module('src.models.vision_transformer'),'vit_giant_xformers') 
+    vit_large = getattr( importlib.import_module('src.models.vision_transformer'),'vit_large')
+    vit_giant_rope  = getattr( importlib.import_module('src.models.vision_transformer'),'vit_giant_rope')
+    vit_giant = getattr( importlib.import_module('src.models.vision_transformer'),'vit_giant')
+    vit_gigantic_xformers =  getattr( importlib.import_module('src.models.vision_transformer'),'vit_gigantic_xformers')
+VideoReader = None
+video_transforms = None
+volume_transforms = None
+AttentiveClassifier = None
 
 
 

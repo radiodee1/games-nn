@@ -25,6 +25,7 @@ dependencies = [
     "cloudpickle>=3.1.2",
     "decord>=0.6.0",
     "einops>=0.8.2",
+    "evdev>=1.9.3",
     "farama-notifications>=0.0.4",
     "ffmpeg-python>=0.2.0",
     "fire>=0.7.1",
