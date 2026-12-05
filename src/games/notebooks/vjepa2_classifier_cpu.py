@@ -190,7 +190,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
     else:
         print('not optimizer init')
 
-    
+    model.to(device)
+    linear_classifier.to(device)
     #model.eval() # train() ## <-- must not specify bc of peft
     linear_classifier.train()
 

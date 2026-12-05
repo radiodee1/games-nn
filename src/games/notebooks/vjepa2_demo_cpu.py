@@ -345,6 +345,10 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
     SOME_CLASSES = json.load(open(os.path.join(home_dir, LOCAL_FILE_STORE, "json/classes_pong.json"), "r"))
     #if True :
     print(f"Classifier output shape: {out_patch_features_pt[0].shape}")
+
+    classifier.to(device)
+    linear_classifier.to(device)
+
     with torch.inference_mode():
         out_classifier = classifier(out_patch_features_pt[0])#.eval()
         out = linear_classifier(out_classifier)#.eval()
