@@ -389,6 +389,7 @@ def run_sample_inference(key=None):
     hidden_dim = 1408
     ssv2_dim = old_num_classes
 
+    """
     if (pt_key == 'vitl' ) and change_hidden_dim:
         hidden_dim = 1024 
 
@@ -396,7 +397,13 @@ def run_sample_inference(key=None):
         hidden_dim = 1024 
 
     if pt_key == '21vitG' and change_hidden_dim:
-        hidden_dim = 1408 # 1664 # 1408
+        hidden_dim = 1664 # 1664 # 1408
+
+    if pt_key == '21vitg' and change_hidden_dim:
+        hidden_dim = 1408
+    """
+
+    img_size = PT_FILENAME[pt_key][3] 
 
     # HuggingFace model repo name
     hf_model_name = PT_FILENAME[pt_key][1] # 
@@ -412,18 +419,6 @@ def run_sample_inference(key=None):
     prep_choose_img_list()
     num = 0 
 
-    # Initialize the HuggingFace model, load pretrained weights
-    if not huggingface_flag and pt_key in ['vitg', 'vitl', '21vitl'] and not skip_huggingface:
-        model_hf = AutoModel.from_pretrained(hf_model_name, num_labels=num_classes, ignore_mismatched_sizes=True, trust_remote_code=True, token=os.environ['HF_TOKEN']) 
-        model_hf.to(device).eval()
-        hf_transform = AutoVideoProcessor.from_pretrained(hf_model_name, hidden_size=hidden_dim, trust_remote_code=True, token=os.environ['HF_TOKEN'])
-        img_size = hf_transform.crop_size["height"]  # E.g. 384, 256, etc.
-        huggingface_flag = True
-
-    else:    
-        img_size = PT_FILENAME[pt_key][3] # hf_transform.crop_size["height"]  # E.g. 384, 256, etc.
-        pass
-
     print(img_size, 'height', args_frames, 'frames')
     # Initialize the PyTorch model, load pretrained weights
     
@@ -435,19 +430,23 @@ def run_sample_inference(key=None):
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
 
     elif pt_key == 'vitl':
+        hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size), num_frames=batch_size)
         #model_pt.embed_dim = hidden_dim
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitl(model_pt, pt_model_path)
     elif  pt_key == '21vitg': ## <--  21vitl is not working ...
+        hidden_dim = 1408
         model_pt = vit_giant_xformers(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
     elif  pt_key == '21vitl': ## <--  21vitl is not working ...
+        hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
     elif pt_key == '21vitG':
+        hidden_dim = 1664 
         model_pt = vit_gigantic_xformers(img_size=(img_size, img_size), num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
@@ -461,6 +460,17 @@ def run_sample_inference(key=None):
     )
     classifier = load_pretrained_vjepa_classifier_weights(classifier)
 
+    # Initialize the HuggingFace model, load pretrained weights
+    if not huggingface_flag and pt_key in ['vitg', 'vitl', '21vitl'] and not skip_huggingface:
+        model_hf = AutoModel.from_pretrained(hf_model_name, num_labels=num_classes, ignore_mismatched_sizes=True, trust_remote_code=True, token=os.environ['HF_TOKEN']) 
+        model_hf.to(device).eval()
+        hf_transform = AutoVideoProcessor.from_pretrained(hf_model_name, hidden_size=hidden_dim, trust_remote_code=True, token=os.environ['HF_TOKEN'])
+        img_size = hf_transform.crop_size["height"]  # E.g. 384, 256, etc.
+        huggingface_flag = True
+
+    else:    
+        img_size = PT_FILENAME[pt_key][3] # hf_transform.crop_size["height"]  # E.g. 384, 256, etc.
+        pass
 
     while len(choose_img) > 0 and num < 10000:
 
