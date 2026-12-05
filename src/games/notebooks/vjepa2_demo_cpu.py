@@ -512,8 +512,8 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser( description='vjepa demo modified' )
     parser.add_argument('--single', action="store_true", help='Process one individual file. Takes precedence over others.')
     parser.add_argument('--image_span', type=int, default=-1, help='Process this number of files.')
-    parser.add_argument('--load_checkpoint', action='store_true', help='Load checkpoint during train.')
-    parser.add_argument('--save_checkpoint', action='store_true', help='Save checkpoint during train.')
+    parser.add_argument('--load_checkpoint', action='store_true', help='Load checkpoint during train. Not used.')
+    parser.add_argument('--save_checkpoint', action='store_true', help='Save checkpoint during train. Not used.')
     parser.add_argument('--foldername', type=str, default='train', help='Use "name" as folder for datasets.')
     parser.add_argument('--testset', action='store_true', help='use data for test set/evaluation.')
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
@@ -546,6 +546,6 @@ if __name__ == "__main__":
 
     args_frames = args.frames
 
-    checkpoint_options(args.load_checkpoint, args.save_checkpoint, pt_key, args_foldername, args_lora)
+    checkpoint_options(True, True, pt_key, args_foldername, args_lora)
     x = run_sample_inference(args.key)
     print(x)
