@@ -10,14 +10,15 @@ import glob
 import numpy as np
 import torch
 import torch.nn.functional as F
-from decord import VideoReader
+
 from transformers import AutoModel, AutoVideoProcessor
 import torch.nn as nn
 
-import src.datasets.utils.video.transforms as video_transforms
-import src.datasets.utils.video.volume_transforms as volume_transforms
-from src.models.attentive_pooler import AttentiveClassifier
-from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+#from decord import VideoReader
+#import src.datasets.utils.video.transforms as video_transforms
+#import src.datasets.utils.video.volume_transforms as volume_transforms
+#from src.models.attentive_pooler import AttentiveClassifier
+#from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
 
 from .vjepa2_classifier_cpu import  train_simple, show_shape, checkpoint_options, show_keys, eval_simple, load_lora_path, highest_number
 import argparse
@@ -498,9 +499,48 @@ def run_sample_inference(key=None):
     x = get_vjepa_video_classification_results(classifier, out_patch_features_pt)
     return x 
 
+
+def resolve_vjepa_root(vjepa_root: Path | None) -> Path:
+    """Find a usable upstream vjepa2 checkout."""
+
+    candidates: list[Path] = []
+    if vjepa_root is not None:
+        candidates.append(vjepa_root)
+    env_root = os.environ.get("VJEPA2_ROOT")
+    if env_root:
+        candidates.append(Path(env_root))
+    candidates.append(Path.cwd() / "vjepa2")
+    candidates.append(Path(__file__).resolve().parents[4] / "vjepa2")
+
+    for candidate in candidates:
+        if candidate is None:
+            continue
+        candidate = candidate.expanduser().resolve()
+        if (candidate / "src").exists():
+            return candidate
+
+    raise FileNotFoundError(
+        "Could not locate the upstream vjepa2 repository. Pass --vjepa-root or set VJEPA2_ROOT."
+    )
+
+def bootstrap_vjepa_imports(vjepa_root: Path) -> UpstreamModules:
+    """Import the modules that stay owned by the upstream repository."""
+
+    if str(vjepa_root) not in sys.path:
+        sys.path.insert(0, str(vjepa_root))
+
+    from decord import VideoReader
+    import src.datasets.utils.video.transforms as video_transforms
+    import src.datasets.utils.video.volume_transforms as volume_transforms
+    from src.models.attentive_pooler import AttentiveClassifier
+    from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+
+
+
 if __name__ == "__main__":
     # Run with: `python -m notebooks.vjepa2_demo_cpu`
     parser = argparse.ArgumentParser( description='vjepa demo modified' )
+    parser.add_argument('--vjepa_root', type=Path, default=None, help='Root of vjepa2 github project')
     parser.add_argument('--single', action="store_true", help='Process one individual file. Takes precedence over others.')
     parser.add_argument('--image_span', type=int, default=-1, help='Process this number of files.')
     parser.add_argument('--load_checkpoint', action='store_true', help='Load checkpoint during train. Not used.')
@@ -536,6 +576,8 @@ if __name__ == "__main__":
     args_lora = args.lora
 
     args_frames = args.frames
+
+    bootstrap_vjepa_imports(resolve_vjepa_root(args.vjepa_root))
 
     checkpoint_options(True, True, pt_key, args_foldername, args_lora)
     x = run_sample_inference(args.key)
