@@ -326,7 +326,7 @@ def save_simple(model_weights, optimizer_weights):
     
 def load_simple(output_path, dict_name):
     if  os.path.exists(output_path):
-        pretrained_dict = torch.load(output_path, weights_only=True, map_location="cpu")    
+        pretrained_dict = torch.load(output_path, weights_only=True, map_location=device)    
         if dict_name in pretrained_dict:
             pretrained_dict = pretrained_dict[dict_name]
         print('load checkpoint')

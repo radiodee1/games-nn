@@ -103,7 +103,7 @@ def load_pretrained_vjepa_pt_weights_vitg(model, pretrained_weights):
     if encoder_flag == True:
         print('model is not None')
         return
-    pretrained_dict = torch.load(pretrained_weights, weights_only=True, map_location="cpu")["encoder"]
+    pretrained_dict = torch.load(pretrained_weights, weights_only=True, map_location=device)["encoder"]
     #show_keys(pretrained_dict)
 
     pretrained_dict = {k.replace("module.", ""): v for k, v in pretrained_dict.items()}
@@ -120,7 +120,7 @@ def load_pretrained_vjepa_pt_weights_vitl(model, model_path=''):
     if encoder_flag == True:
         print('model not None')
         return
-    pretrained_dict = torch.load(model_path, weights_only=True, map_location="cpu")["encoder"]
+    pretrained_dict = torch.load(model_path, weights_only=True, map_location=device)["encoder"]
     pretrained_dict = {k.replace("module.", ""): v for k, v in pretrained_dict.items()}
     pretrained_dict = {k.replace("backbone.", ""): v for k, v in pretrained_dict.items()}
     msg = model.load_state_dict(pretrained_dict, strict=False)
@@ -139,7 +139,7 @@ def load_pretrained_vjepa_classifier_weights(classifier):
 
     print('exists', os.path.exists(weight_path_ckpt))
 
-    pretrained_dict = torch.load(weight_path_pretrain, weights_only=True, map_location="cpu")["classifiers"][0]
+    pretrained_dict = torch.load(weight_path_pretrain, weights_only=True, map_location=device)["classifiers"][0]
     print('pretrained', weight_path_pretrain)
 
     pretrained_dict = edit_weights(pretrained_dict)
@@ -158,7 +158,7 @@ def load_pretrained_vjepa_classifier_weights(classifier):
     linear_classifier_dict = {}
 
     if os.path.exists(weight_path_ckpt):
-        linear_classifier_dict = torch.load(weight_path_ckpt, weights_only=False, map_location="cpu")
+        linear_classifier_dict = torch.load(weight_path_ckpt, weights_only=False, map_location=device)
         linear_classifier_dict = linear_classifier_dict['model_state_dict']
         linear_classifier.load_state_dict(linear_classifier_dict, strict=False)
 
@@ -331,7 +331,7 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
     print(lora_path)
 
     if (lora_path is not None) :
-        classifier = PeftModel.from_pretrained(classifier, lora_path , is_trainable=True)
+        classifier = PeftModel.from_pretrained(classifier, lora_path , is_trainable=False)
 
         if args_lora == -1:
             classifier.disable_adapter()
