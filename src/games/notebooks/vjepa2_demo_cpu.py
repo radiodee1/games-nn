@@ -147,7 +147,7 @@ def load_pretrained_vjepa_pt_weights_vitl(model, model_path=''):
     encoder_flag = True
 
 def load_pretrained_vjepa_classifier_weights(classifier):
-    global demo_weights, output_path_list, classifier_flag, pt_key, linear_classifier
+    global demo_weights, output_path_list, classifier_flag, pt_key, linear_classifier, image_span
     save_weights = False
 
     if classifier_flag == True and image_span != 1:
@@ -304,6 +304,7 @@ def forward_vjepa_video(model_hf, model_pt, hf_transform, pt_transform ):
     out_patch_images_pt = []
     out_patch_features_hf = []
 
+    print('for loop image_batch_size')
     for _ in range(image_batch_size + 0):
         if len(choose_img) < 1:
             break
@@ -396,7 +397,7 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
 
 
 def run_sample_inference(key=None):
-    global  demo_weights, video_list, choose_img, args_foldername, VIDEO_PONG_CLASSES
+    global  demo_weights, video_list, choose_img, args_foldername, VIDEO_PONG_CLASSES, image_span
     global model_hf, hf_transform, huggingface_flag, pt_key, linear_classifier
     global video_transforms, volume_transforms, AttentiveClassifier
     global vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
@@ -490,7 +491,7 @@ def run_sample_inference(key=None):
 
     while len(choose_img) > 0 and num < 10000:
 
-
+        print('while loop for choose_img')
         out_patch_features_hf, out_patch_features_pt = forward_vjepa_video(
             model_hf, model_pt, hf_transform, pt_video_transform
         )
@@ -586,7 +587,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser( description='vjepa demo modified' )
     parser.add_argument('--vjepa_root', type=Path, default=None, help='Root of vjepa2 github project')
     parser.add_argument('--single', action="store_true", help='Process one individual file. Takes precedence over others.')
-    parser.add_argument('--image_span', type=int, default=-1, help='Process this number of files.')
+    parser.add_argument('--image_span', type=int, default=1, help='Process this number of files.')
     parser.add_argument('--load_checkpoint', action='store_true', help='Load checkpoint during train. Not used.')
     parser.add_argument('--save_checkpoint', action='store_true', help='Save checkpoint during train. Not used.')
     parser.add_argument('--foldername', type=str, default='train', help='Use "name" as folder for datasets.')
