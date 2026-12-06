@@ -530,6 +530,8 @@ def run_sample_inference(key=None):
 def resolve_vjepa_root(vjepa_root: Path | None) -> Path:
     """Find a usable upstream vjepa2 checkout."""
 
+    if isinstance(vjepa_root, str):
+        vjepa_root = Path(vjepa_root)
     candidates: list[Path] = []
     if vjepa_root is not None:
         candidates.append(vjepa_root)
