@@ -4,4 +4,6 @@
 
 #conda activate vjepa2-310
 
-uv run python -m notebooks.vjepa2_demo_cpu --key 21vitg --foldername train
+cd ..
+
+uv run python -m notebooks.vjepa2_demo_cpu --key 21vitg --foldername train --vjepa_root ~/workspace/vjepa2

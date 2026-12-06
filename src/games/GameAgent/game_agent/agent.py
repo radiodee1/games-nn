@@ -123,3 +123,7 @@ class PongVjepa2Agent (PongAgent):
         self.action_string = ''
         self.action = None
         return super().scrape(txt, replace)
+
+    def encode_image_to_base64(self, image_path):
+        return None
+

@@ -179,6 +179,8 @@ def parse():
             model_class.write_single_json = True
             model_class.write_json_directory = 'workspace/VJEPA2_FILES/demo'
 
+    print(os.getcwd(), 'getcwd')
+
 if __name__ == "__main__":
 
     #plugin_class = PygamePongAgent()
