@@ -16,7 +16,8 @@ import torch.nn.functional as F
 from transformers import AutoModel, AutoVideoProcessor
 import torch.nn as nn
 
-#from decord import VideoReader
+from decord import VideoReader
+
 #import src.datasets.utils.video.transforms as video_transforms
 #import src.datasets.utils.video.volume_transforms as volume_transforms
 #from src.models.attentive_pooler import AttentiveClassifier
@@ -87,7 +88,6 @@ vit_large = None
 vit_giant_rope  = None
 vit_giant = None
 vit_gigantic_xformers = None
-VideoReader = None
 video_transforms = None
 volume_transforms = None
 AttentiveClassifier = None
@@ -544,17 +544,17 @@ def resolve_vjepa_root(vjepa_root: Path | None) -> Path:
 
 def bootstrap_vjepa_imports(vjepa_root: Path): 
     
-    global VideoReader, video_transforms, volume_transforms, AttentiveClassifier
+    global video_transforms, volume_transforms, AttentiveClassifier
     global vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
  
     if str(vjepa_root) not in sys.path:
         sys.path.insert(0, str(vjepa_root))
 
-    from decord import VideoReader
-    import src.datasets.utils.video.transforms as video_transforms
-    import src.datasets.utils.video.volume_transforms as volume_transforms
-    from src.models.attentive_pooler import AttentiveClassifier
-    from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+    #from decord import VideoReader
+    #import src.datasets.utils.video.transforms as video_transforms
+    #import src.datasets.utils.video.volume_transforms as volume_transforms
+    #from src.models.attentive_pooler import AttentiveClassifier
+    #from src.models.vision_transformer import vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
     print('import')
 
     vit_large_rope = getattr( importlib.import_module('src.models.vision_transformer'),'vit_large_rope')
@@ -565,10 +565,12 @@ def bootstrap_vjepa_imports(vjepa_root: Path):
     vit_giant_rope  = getattr( importlib.import_module('src.models.vision_transformer'),'vit_giant_rope')
     vit_giant = getattr( importlib.import_module('src.models.vision_transformer'),'vit_giant')
     vit_gigantic_xformers =  getattr( importlib.import_module('src.models.vision_transformer'),'vit_gigantic_xformers')
-VideoReader = None
-video_transforms = None
-volume_transforms = None
-AttentiveClassifier = None
+
+    AttentiveClassifier = getattr( importlib.import_module('src.models.attentive_pooler'),'AttentiveClassifier')
+    video_transforms =  importlib.import_module('src.datasets.utils.video.transforms')
+    volume_transforms = importlib.import_module('src.datasets.utils.video.volume_transforms')
+ 
+
 
 
 
