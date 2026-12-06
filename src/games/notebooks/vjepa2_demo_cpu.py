@@ -304,7 +304,6 @@ def forward_vjepa_video(model_hf, model_pt, hf_transform, pt_transform ):
     out_patch_images_pt = []
     out_patch_features_hf = []
 
-    print('for loop image_batch_size')
     for _ in range(image_batch_size + 0):
         if len(choose_img) < 1:
             break
@@ -433,6 +432,8 @@ def run_sample_inference(key=None):
     if image_span == 1:
         file_pattern = sample_video_path
     video_list = glob.glob(file_pattern)
+    if len(video_list) < 1:
+        print('empty video_list')
     prep_choose_img_list()
     num = 0 
 
@@ -488,6 +489,7 @@ def run_sample_inference(key=None):
     else:    
         img_size = PT_FILENAME[pt_key][3] # hf_transform.crop_size["height"]  # E.g. 384, 256, etc.
         pass
+    
 
     while len(choose_img) > 0 and num < 10000:
 
@@ -537,13 +539,11 @@ def resolve_vjepa_root(vjepa_root: Path | None) -> Path:
     candidates.append(Path.cwd() / "vjepa2")
     candidates.append(Path(__file__).resolve().parents[4] / "vjepa2")
 
-    print(candidates, sys.path, 'path')
     for candidate in candidates:
         if candidate is None:
             continue
         candidate = candidate.expanduser().resolve()
         if (candidate / "src").exists():
-            print(candidate)
             return candidate
 
     raise FileNotFoundError(
