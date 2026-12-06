@@ -269,6 +269,7 @@ def get_filename(num):
     return filename, shortname
 
 def get_video( num=0 ):
+ 
     global video_list
     filename, _ = get_filename(num)
 
@@ -295,7 +296,9 @@ def get_video( num=0 ):
 
 def forward_vjepa_video(model_hf, model_pt, hf_transform, pt_transform ):
     global image_span, choose_img, args_foldername, VIDEO_PONG_CLASSES
-
+    global video_transforms, volume_transforms, AttentiveClassifier
+    #global vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+ 
     out_patch_features_pt = []
     out_patch_labels_pt = []
     out_patch_images_pt = []
@@ -395,6 +398,9 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
 def run_sample_inference(key=None):
     global  demo_weights, video_list, choose_img, args_foldername, VIDEO_PONG_CLASSES
     global model_hf, hf_transform, huggingface_flag, pt_key, linear_classifier
+    global video_transforms, volume_transforms, AttentiveClassifier
+    global vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
+ 
     if key is None:
         pt_key = 'vitl'
     else:
