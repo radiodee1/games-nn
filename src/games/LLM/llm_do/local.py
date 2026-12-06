@@ -46,6 +46,8 @@ class Vjepa2Demo (DefaultLLM):
         vjepa2.key = self.key
         vjepa2.image_span = 1 
         vjepa2.args_frames = self.video 
+        vjepa2.bootstrap_vjepa_imports(vjepa2.resolve_vjepa_root('~/workspace/vjepa2'))
+
         x = vjepa2.run_sample_inference(self.key)
         return x 
 

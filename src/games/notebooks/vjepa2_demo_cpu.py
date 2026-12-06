@@ -18,6 +18,7 @@ import torch.nn as nn
 
 from decord import VideoReader
 
+## bootstrap these imports ##
 #import src.datasets.utils.video.transforms as video_transforms
 #import src.datasets.utils.video.volume_transforms as volume_transforms
 #from src.models.attentive_pooler import AttentiveClassifier
