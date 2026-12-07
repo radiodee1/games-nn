@@ -7,6 +7,8 @@ DIR="$HOME/workspace"
 
 echo "$DIR/$REPO_NAME"
 
+rm "$DIR/frame_0*.png"
+
 if [ ! -d "$DIR/$REPO_NAME" ]; then
   echo "Directory does not exist."
   cd $DIR
@@ -24,4 +26,9 @@ echo $IMG_SIZE
 
 cd "$DIR/$REPO_NAME/src/vjepa2_1_pca"
 
-uv run cli.py --vjepa-root ~/workspace/vjepa2 --input ~/workspace/games-nn/src/games/pic/train/output_00000.mp4 --checkpoint ~/workspace/VJEPA2_FILES/demo/vitl.pt --model vit_large --device auto --frames 1 --output-dir ~/workspace/ --img-size "$IMG_SIZE"
+if [ -f "~/workspace/VJEPA2_FILES/demo/pic/test/output_00000.mp4" ]; then
+
+  uv run cli.py --vjepa-root ~/workspace/vjepa2 --input ~/workspace/VJEPA2_FILES/demo/pic/train/output_00000.mp4 --checkpoint ~/workspace/VJEPA2_FILES/demo/vjepa2_1_vitg_384.pt --model vit_giant --device auto --frames 1 --output-dir "$DIR" --img-size "$IMG_SIZE"
+  cp "$DIR/frame_0*.png" "$DIR/games-nn/src/games/pic/figure_0.png"
+  cp "$DIR/frame_0*.png" "$DIR/VJEPA2_FILES/demo/pic/figure_0.png"
+fi
