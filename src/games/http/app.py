@@ -202,5 +202,12 @@ def image_info():
     except FileNotFoundError:
         return jsonify({"modified": 0})
 
+@app.route("/download")
+def download():
+    return send_file ( 
+        PNG_FILE,
+        as_attachment=True
+    )
+
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5000, debug=False)

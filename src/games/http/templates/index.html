@@ -76,6 +76,7 @@
     <br>
     <button onclick="startApp()">Start Python App</button>
     <button onclick="stopApp()">Halt Python App</button>
+    <button onclick="downloadPng()" id="downloadPng" >Download Png</button>
 
     <script>
         let lastImageTimestamp = 0;
@@ -105,6 +106,32 @@
                 "/graph/" + id_string + "?t=" +
                 new Date().getTime();
 
+        }
+        
+        async function downloadPng() {
+              try {
+                const response = await fetch('/download');
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! Status: ${response.status}`);
+                }
+
+                const blob = await response.blob();
+
+                const downloadUrl = window.URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = downloadUrl;
+                link.download = 'output.png'; // Sets the downloaded filename
+                document.body.appendChild(link);
+                link.click();
+
+                link.remove();
+                window.URL.revokeObjectURL(downloadUrl);
+
+            } catch (error) {
+                console.error('Download failed:', error);
+            }
         }
 
         async function startApp() {
