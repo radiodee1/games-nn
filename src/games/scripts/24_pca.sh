@@ -22,6 +22,6 @@ fi
 
 echo $IMG_SIZE
 
-cd "$DIR/$REPO_NAME/src/$REPO_NAME"
+cd "$DIR/$REPO_NAME/src/vjepa2_1_pca"
 
-uv run cli.py --vjepa-root ~/workspace/vjepa2 --input ~/workspace/games-nn/src/games/pic/train/output_00000.mp4 --checkpoint ~/workspace/VJEPA2_FILES/demo/vitl.pt --model vit_large --device cpu --output-dir ~/workspace/ --img-size "$IMG_SIZE" --help
+uv run cli.py --vjepa-root ~/workspace/vjepa2 --input ~/workspace/games-nn/src/games/pic/train/output_00000.mp4 --checkpoint ~/workspace/VJEPA2_FILES/demo/vitl.pt --model vit_large --device auto --frames 1 --output-dir ~/workspace/ --img-size "$IMG_SIZE"
