@@ -454,7 +454,7 @@ def run_sample_inference(key=None):
         #model_pt.embed_dim = hidden_dim
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitl(model_pt, pt_model_path)
-    elif  pt_key == '21vitg': ## <--  21vitl is not working ...
+    elif  pt_key == '21vitg' or pt_key.startswith('21vitg'): ## <--  21vitl is not working ...
         hidden_dim = 1408
         model_pt = vit_giant_xformers(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
