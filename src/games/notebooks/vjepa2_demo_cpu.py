@@ -48,6 +48,7 @@ PT_FILENAME = {
     '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384],
     '21vitG': ['ssv2-vitg-384-64x2x3.pt', '', 'vjepa2_1_vitG_384.pt', 384],
     '21vitgmod': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 512],
+    '21vitlmod': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 400],
 
 }
 pt_key = 'vitl'
@@ -459,7 +460,7 @@ def run_sample_inference(key=None):
         model_pt = vit_giant_xformers(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
-    elif  pt_key == '21vitl': ## <--  21vitl is not working ...
+    elif  pt_key == '21vitl' or pt_key.startswith('21vitl'): ## <--  21vitl is not working ...
         hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
