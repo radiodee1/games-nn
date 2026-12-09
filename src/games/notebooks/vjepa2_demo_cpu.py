@@ -443,30 +443,30 @@ def run_sample_inference(key=None):
     print(img_size, 'height', args_frames, 'frames')
     # Initialize the PyTorch model, load pretrained weights
     
-    if pt_key == 'vitg' : #or pt_key == '21vitl' :
+    if pt_key == 'vitg' or pt_key.startswith('vitg') : 
         model_pt = vit_giant_xformers_rope(img_size=(img_size, img_size), num_frames=batch_size)
         #model_pt.embed_dim = hidden_dim
         model_pt.to(device).eval()
         #if pt_key == 'vitg':
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
 
-    elif pt_key == 'vitl':
+    elif pt_key == 'vitl' or pt_key.startswith('vitl'):
         hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size), num_frames=batch_size)
         #model_pt.embed_dim = hidden_dim
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitl(model_pt, pt_model_path)
-    elif  pt_key == '21vitg' or pt_key.startswith('21vitg'): ## <--  21vitl is not working ...
+    elif  pt_key == '21vitg' or pt_key.startswith('21vitg'): 
         hidden_dim = 1408
         model_pt = vit_giant_xformers(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
-    elif  pt_key == '21vitl' or pt_key.startswith('21vitl'): ## <--  21vitl is not working ...
+    elif  pt_key == '21vitl' or pt_key.startswith('21vitl'): 
         hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
-    elif pt_key == '21vitG':
+    elif pt_key == '21vitG' or pt_key.startswith('21vitG'):
         hidden_dim = 1664 
         model_pt = vit_gigantic_xformers(img_size=(img_size, img_size), num_frames=batch_size)
         model_pt.to(device).eval()
@@ -602,6 +602,7 @@ if __name__ == "__main__":
     parser.add_argument('--batch', type=int, default=-1, help='choose batch size')
     parser.add_argument('--lora', type=int, default=2, help='Use Lora.')
     parser.add_argument('--frames', type=int, default=4, help='Use this many frames in each mp4.')
+    parser.add_argument('--img_size', type=int, default=-1, help='Override internal img_size.')
     args = parser.parse_args()
 
     if args.single:
@@ -631,6 +632,10 @@ if __name__ == "__main__":
     args_lora = args.lora
 
     args_frames = args.frames
+
+    if args.img_size > -1:
+        img_size = args.img_size
+        pt_key = pt_key + 'mod' + str(img_size)
 
     bootstrap_vjepa_imports(resolve_vjepa_root(args.vjepa_root))
 
