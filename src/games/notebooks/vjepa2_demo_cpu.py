@@ -101,6 +101,7 @@ eval_flag = False
 classifier_flag = False
 huggingface_flag = False
 filesort_flag = False
+batch_size_set_flag = False
 
 def init_filesort(key):
     global pt_key, output_path_filenumber, filesort_flag, output_path, output_path_list
@@ -511,7 +512,7 @@ def run_sample_inference(key=None):
                 #HuggingFace output shape: {out_patch_features_hf[0].shape}
             )
 
-        if image_span > 1:
+        if  batch_size_set_flag : #image_span > 1:
             if not eval_flag:
                 print('must train here')
                 train_simple(classifier, linear_classifier, out_patch_features_pt)
@@ -520,7 +521,7 @@ def run_sample_inference(key=None):
                 eval_simple(classifier, linear_classifier, out_patch_features_pt)
         num += 1
         
-    if image_span > 1:
+    if batch_size_set_flag : # image_span > 1:
         exit() 
 
     # Download SSV2 classes if not already present
@@ -598,7 +599,7 @@ if __name__ == "__main__":
     parser.add_argument('--testset', action='store_true', help='use data for test set/evaluation.')
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
     parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", "21vitl", or "21vitg" ')
-    parser.add_argument('--batch', type=int, default=2, help='choose batch size')
+    parser.add_argument('--batch', type=int, default=-1, help='choose batch size')
     parser.add_argument('--lora', type=int, default=2, help='Use Lora.')
     parser.add_argument('--frames', type=int, default=4, help='Use this many frames in each mp4.')
     args = parser.parse_args()
@@ -619,6 +620,11 @@ if __name__ == "__main__":
         output_path_list = [args.checkpoint]
     
     image_batch_size = args.batch 
+    if args.batch > 0:
+        batch_size_set_flag = True
+    else:
+        image_batch_size = 1 
+        batch_size_set_flag = False
 
     pt_key = args.key 
 
