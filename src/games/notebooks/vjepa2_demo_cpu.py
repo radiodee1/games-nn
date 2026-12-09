@@ -48,7 +48,7 @@ PT_FILENAME = {
     '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384],
     '21vitG': ['ssv2-vitg-384-64x2x3.pt', '', 'vjepa2_1_vitG_384.pt', 384],
     '21vitgmod': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 512],
-    '21vitlmod': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 400],
+    '21vitlmod': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 512],
 
 }
 pt_key = 'vitl'
@@ -191,8 +191,8 @@ def load_pretrained_vjepa_classifier_weights(classifier):
     print("Pretrained weights loaded with msg: {}".format( msg))
     print('regular weights')
 
-    if save_weights and image_span == 1 and False: # and weight_path_used == weight_path_pretrain:
-        save_classifier_weights(linear_classifier_dict)
+    #if save_weights and image_span == 1 and False: # and weight_path_used == weight_path_pretrain:
+    #    save_classifier_weights(linear_classifier_dict)
     
     classifier_flag = True
     return classifier
@@ -494,7 +494,7 @@ def run_sample_inference(key=None):
         pass
     
 
-    while len(choose_img) > 0 and num < 10000:
+    while len(choose_img) > 0 and num < 10000 and num < image_span / image_batch_size:
 
         print('while loop for choose_img')
         out_patch_features_hf, out_patch_features_pt = forward_vjepa_video(
