@@ -339,7 +339,7 @@ def forward_vjepa_video(model_hf, model_pt, hf_transform, pt_transform ):
 
     out_patch_features_pt += [ [ torch.stack(out_patch_images_pt).squeeze(1),  torch.stack(out_patch_labels_pt).squeeze(1)] ]
 
-    if image_span <= 1:
+    if not batch_size_set_flag: # image_span <= 1:
         print(choose_img, 'choose_img')
         return [0], out_patch_features_pt[0]
 
