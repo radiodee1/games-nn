@@ -82,6 +82,7 @@ skip_huggingface = True
 use_lora = True
 use_pil = False
 linear_classifier = None
+img_size = None
 
 vit_large_rope = None
 vit_giant_xformers_rope = None
@@ -403,7 +404,8 @@ def run_sample_inference(key=None):
     global model_hf, hf_transform, huggingface_flag, pt_key, linear_classifier
     global video_transforms, volume_transforms, AttentiveClassifier
     global vit_giant_xformers_rope, vit_large_rope, vit_giant_xformers, vit_large, vit_giant_rope , vit_giant, vit_gigantic_xformers
- 
+    global img_size
+
     if key is None:
         pt_key = 'vitl'
     else:
@@ -422,7 +424,8 @@ def run_sample_inference(key=None):
     ssv2_dim = old_num_classes
 
 
-    img_size = PT_FILENAME[pt_key][3] 
+    if img_size is None:
+        img_size = PT_FILENAME[pt_key][3] 
 
     # HuggingFace model repo name
     hf_model_name = PT_FILENAME[pt_key][1] # 
