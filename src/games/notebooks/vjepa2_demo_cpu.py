@@ -638,7 +638,7 @@ if __name__ == "__main__":
 
     if args.img_size > -1:
         img_size = args.img_size
-        pt_key = pt_key + 'mod' + str(img_size)
+        #pt_key = pt_key + 'mod' + str(img_size)
 
     bootstrap_vjepa_imports(resolve_vjepa_root(args.vjepa_root))
 
