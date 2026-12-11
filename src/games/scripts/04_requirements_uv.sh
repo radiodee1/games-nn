@@ -1,15 +1,17 @@
-#!/bin/bash
+#!/usr/bin/env bash
+set -euo pipefail
 
-uv version
+# Ensure default install location is checked even if not yet in PATH
+export PATH="$HOME/.local/bin:$PATH"
 
-#curl -LsSf https://astral.sh/uv/install.sh | sh
+if ! command -v uv &>/dev/null; then
+  echo "Installing uv..."
+  curl -LsSf https://astral.sh/uv/install.sh | sh
+  # Load uv into the current shell session
+  [ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env"
+fi
+
+# Programmatic verification (exits non-zero if failed)
+uv --version
 
 uv python install 3.10
-
-# sudo pacman -S python-pip python-huggingface-hub
-# sudo apt-get update
-# sudo apt-get install python3-pip
-
-curl -LsSf https://hf.co/cli/install.sh | bash
-
-echo 'must source .bashrc file!'
