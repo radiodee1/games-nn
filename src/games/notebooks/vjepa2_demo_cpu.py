@@ -381,6 +381,7 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
     #print(out_classifier, 'out_classifier')
 
     max = out.argmax(-1)
+    """
     print("Top X predicted class names:\n-----")
     high_id = ""
     high_prob = 0 
@@ -392,11 +393,13 @@ def get_vjepa_video_classification_results(classifier,  out_patch_features_pt):
         if prob > high_prob: # or high_prob == 0:
             high_id = str_idx 
             high_prob = prob
-    if argmax_user:
-        print('max')
-        return SOME_CLASSES[str(max.item())]
-
     return SOME_CLASSES[str(high_id)]
+    """
+
+    #if argmax_user:
+    print('max')
+    return SOME_CLASSES[str(max.item())]
+
 
 
 def run_sample_inference(key=None):
