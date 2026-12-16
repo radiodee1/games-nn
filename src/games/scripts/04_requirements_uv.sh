@@ -14,4 +14,8 @@ fi
 # Programmatic verification (exits non-zero if failed)
 uv --version
 
+cd ../../..
+
 uv python install 3.10
+
+uv sync
