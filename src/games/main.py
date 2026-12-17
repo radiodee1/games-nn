@@ -244,7 +244,7 @@ if __name__ == "__main__":
 
                     z = plugin_class.encode_image_to_base64(f)
                     
-                    if plugin_class.video > 0 and (saved or model_class.__class__.__name__ is not 'Vjepa2RAM'):
+                    if plugin_class.video > 0 and (saved or model_class.__class__.__name__ != 'Vjepa2RAM'):
                         plugin_class.prune_png(plugin_class.video)
                         plugin_class.convert_video()
                         if plugin_class.make_corpus > 0:
@@ -290,7 +290,7 @@ if __name__ == "__main__":
                     if model_class.__class__.__name__ == 'Vjepa2RAM':
                         print('saved Vjepa2RAM', saved)
 
-                    if saved or model_class.__class__.__name__ is not 'Vjepa2RAM':
+                    if saved or model_class.__class__.__name__ != 'Vjepa2RAM':
                         plugin_class.step_count += 1
                         plugin_class.stats(True)
                     plugin_class.message = ''
