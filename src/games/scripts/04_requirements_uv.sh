@@ -11,11 +11,12 @@ if ! command -v uv &>/dev/null; then
   [ -f "$HOME/.local/bin/env" ] && source "$HOME/.local/bin/env"
 fi
 
-# Programmatic verification (exits non-zero if failed)
 uv --version
 
 cd ../../..
 
 uv python install 3.10
+
+uv venv --system-site-packages
 
 uv sync
