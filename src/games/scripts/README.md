@@ -121,8 +121,10 @@ https://github.com/Tsunami-kun/vjepa2.1-pca
 
 ## Essential Setup Command 
 
+For runpod we want the project to live on the root directory and the root user's home directory at the same time. Before running any code, execute the following.
+
 ```
-ln -s /workspace /root/workspace 
+ln -s /workspace /root/workspace ## <-- this line is important 
 cd ~
 ls ~/workspace 
 ```
