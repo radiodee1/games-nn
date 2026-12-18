@@ -118,3 +118,11 @@ https://github.com/facebookresearch/vjepa2
 ## Follow this link to the PCA Visualization project.
 
 https://github.com/Tsunami-kun/vjepa2.1-pca
+
+## Essential Setup Command 
+
+```
+ln -s /workspace /root/workspace 
+cd ~
+ls ~/workspace 
+```
