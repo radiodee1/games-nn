@@ -3,6 +3,8 @@
 mkdir -p ~/workspace/VJEPA2_FILES/demo/json
 mkdir -p ~/workspace/VJEPA2_FILES/demo/pic/train
 
+cp classes_pong.json ../../../../VJEPA2_FILES/demo/json/.
+
 cd ~/workspace/VJEPA2_FILES/demo
 
 #wget https://dl.fbaipublicfiles.com/vjepa2/vitl.pt ## <--
