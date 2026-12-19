@@ -36,19 +36,21 @@ class Vjepa2Demo (DefaultLLM):
         super().__init__(model, streaming, chat, visual, think, key)
         self.write_to_text = False  ## skip json output
         self.write_json_directory = 'workspace/VJEPA2_FILES/demo'
+        import notebooks.vjepa2_demo_cpu as vjepa2
+        self.vjepa2_demo = vjepa2
         pass 
 
     def do(self, image=None, context=None, text=None):
-        import notebooks.vjepa2_demo_cpu as vjepa2 
+        #import notebooks.vjepa2_demo_cpu as vjepa2 
         #from notebooks.vjepa2_demo_cpu import run_sample_inference
-        vjepa2.foldername = self.foldername
-        vjepa2.lora = self.lora
-        vjepa2.key = self.key
-        vjepa2.image_span = 1 
-        vjepa2.args_frames = self.video 
-        vjepa2.bootstrap_vjepa_imports(vjepa2.resolve_vjepa_root('~/workspace/vjepa2'))
+        self.vjepa2_demo.foldername = self.foldername
+        self.vjepa2_demo.lora = self.lora
+        self.vjepa2_demo.key = self.key
+        self.vjepa2_demo.image_span = 1 
+        self.vjepa2_demo.args_frames = self.video 
+        self.vjepa2_demo.bootstrap_vjepa_imports(self.vjepa2_demo.resolve_vjepa_root('~/workspace/vjepa2'))
 
-        x = vjepa2.run_sample_inference(self.key)
+        x = self.vjepa2_demo.run_sample_inference(self.key)
         return x 
 
 class Vjepa2MT (DefaultLLM):
