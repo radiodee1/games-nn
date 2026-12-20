@@ -84,7 +84,6 @@
       <label><input type="radio" name="numberChoice" value="4"> 4</label>
 
       <br><br>
-      <!-- button type="button" id="submitBtn">Send Selection</button -->
     </div>
 
 
@@ -96,8 +95,6 @@
     <script>
         let lastImageTimestamp = 0;
 
-        // Check whether the PNG has changed on disk.
-        // The server returns the file's modification time.
         async function checkImage() {
             try {
                 const response = await fetch("/image_info");
@@ -153,7 +150,7 @@
             const selectedRadio = document.querySelector('input[name="numberChoice"]:checked');
 
             if (!selectedRadio) {
-              alert('Please select a number first.');
+              alert('Please select a SKIP number first.');
               return;
             }
 
