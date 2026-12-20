@@ -27,7 +27,7 @@ PYTHON_APP_ARRAY = [ i for i in ('uv run python -u ' + PYTHON_APP +' --model ' +
 TARGET_DIR = os.path.abspath("..")
 CSV_FOLDERS = [ 'train', 'train2', 'train3', 'train4']
 
-PYTHON_APP_ARRAY += ['--skip', '1']
+#PYTHON_APP_ARRAY += ['--skip', '1']
 
 process = None
 output_queue = queue.Queue()
@@ -53,8 +53,8 @@ def image():
     return send_file(PNG_FILE, mimetype="image/png")
 
 
-@app.route("/start", methods=["POST"])
-def start():
+@app.route("/start/<skip>", methods=["POST"])
+def start(skip):
     global process
 
     with process_lock:
@@ -62,7 +62,7 @@ def start():
             return jsonify({"status": "already running"})
 
         process = subprocess.Popen(
-            PYTHON_APP_ARRAY,
+            PYTHON_APP_ARRAY + [ '--skip', str(skip) ],
             cwd=TARGET_DIR,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

@@ -74,6 +74,21 @@
     <button onclick="checkGraph('concat')">Show Concat</button>
 
     <br>
+
+    <div>
+      <p>Select a number:</p>
+      
+      <label><input type="radio" name="numberChoice" value="1"> 1</label>
+      <label><input type="radio" name="numberChoice" value="2"> 2</label>
+      <label><input type="radio" name="numberChoice" value="3"> 3</label>
+      <label><input type="radio" name="numberChoice" value="4"> 4</label>
+
+      <br><br>
+      <!-- button type="button" id="submitBtn">Send Selection</button -->
+    </div>
+
+
+
     <button onclick="startApp()">Start Python App</button>
     <button onclick="stopApp()">Halt Python App</button>
     <button onclick="downloadPng()" id="downloadPng" >Download Png</button>
@@ -135,7 +150,16 @@
         }
 
         async function startApp() {
-            const response = await fetch("/start", {
+            const selectedRadio = document.querySelector('input[name="numberChoice"]:checked');
+
+            if (!selectedRadio) {
+              alert('Please select a number first.');
+              return;
+            }
+
+            const skip =  Number(selectedRadio.value)
+            
+            const response = await fetch("/start/" + skip, {
                 method: "POST"
             });
 
