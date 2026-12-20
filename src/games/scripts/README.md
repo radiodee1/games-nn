@@ -139,3 +139,11 @@ cd ~/workspace/games-nn/src/games/scripts
 ./04_requirements_uv.sh
 ./10_setup_folders.sh
 ```
+
+Finally, to start training, try the following.
+
+```
+./07_train_1st_folder.sh
+```
+
+This will randomly pic `mp4` files from a collection of 2,500. You may get results if you stop at 1,000. Then run `./19_launch_api.sh` and open the browser to port 5000. You can start the test app from there. Watch closely and see if `vjepa2` can play pong.
