@@ -26,4 +26,4 @@ mkdir -p ~/workspace/VJEPA2_FILES/demo/pic/test
 
 #hf download DLiebman/pong-8frame-test --repo-type dataset --local-dir ~/workspace/VJEPA2_FILES/demo/pic/test
 
-rm ~/workspace/VJEPA2_FILES/demo/pic/test/.cache -fr
+#rm ~/workspace/VJEPA2_FILES/demo/pic/test/.cache -fr

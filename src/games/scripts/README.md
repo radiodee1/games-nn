@@ -124,7 +124,18 @@ https://github.com/Tsunami-kun/vjepa2.1-pca
 For runpod we want the project to live on the root directory and the root user's home directory at the same time. Before running any code, execute the following.
 
 ```
+cd /workspace 
+git clone https://github.com/facebookresearch/vjepa2
 ln -s /workspace /root/workspace ## <-- this line is important 
 cd ~
 ls ~/workspace 
+```
+
+After this, try the following.
+
+```
+cd ~/workspace/games-nn/src/games/scripts 
+./06_clone_vjepa2.sh
+./04_requirements_uv.sh
+./10_setup_folders.sh
 ```
