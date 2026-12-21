@@ -42,10 +42,10 @@ os.environ["HF_ENDPOINT"] = "https://hf-mirror.com"
 #print(os.environ["HF_TOKEN"])
 
 PT_FILENAME = {
-    'vitl': ['ssv2-vitl-16x2x3.pt',   'facebook/vjepa2-vitl-fpc16-256-ssv2', 'vitl.pt' ,  256],
+    'vitl': ['ssv2-vitl-16x2x3.pt',   'facebook/vjepa2-vitl-fpc16-256-ssv2', 'vitl.pt' ,  512], ## 256 
     'vitg': ['ssv2-vitg-384-64x2x3.pt', 'facebook/vjepa2-vitg-fpc64-384', 'vitg-384.pt', 384 ],
     '21vitl': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 384],
-    '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384],
+    '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 512], ## 384 
     '21vitG': ['ssv2-vitg-384-64x2x3.pt', '', 'vjepa2_1_vitG_384.pt', 384],
     '21vitgmod': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 512],
     '21vitlmod': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 512],
@@ -331,6 +331,8 @@ def forward_vjepa_video(model_hf, model_pt, hf_transform, pt_transform ):
             print('no record')
         video = torch.from_numpy(video).permute(0, 3, 1, 2)  # T x C x H x W
         x_pt = pt_transform(video).to(device).unsqueeze(0)
+
+        print('pt_transform', x_pt.shape)
         # Extract the patch-wise features from the last layer
         out_patch_labels_pt +=  [ torch.LongTensor([int(x)]) ]
         out_patch_images_pt +=  [ model_pt(x_pt) ]
