@@ -23,7 +23,7 @@ KEY_VALUE = '21vitg'
 VIDEO_VALUE = '8'
 PLUGIN_VALUE = 'ssv'
 MODEL_VALUE = 'vjepa'
-PYTHON_APP_ARRAY = [ i for i in ('uv run python -u ' + PYTHON_APP +' --model ' + MODEL_VALUE + ' --plugin ' + PLUGIN_VALUE + ' --inverse_size 4 --video ' + VIDEO_VALUE + ' --no_pic --key ' + KEY_VALUE).split(' ') ]
+PYTHON_APP_ARRAY = [ i for i in ('uv run python -u ' + PYTHON_APP +' --model ' + MODEL_VALUE + ' --plugin ' + PLUGIN_VALUE + ' --inverse_size 4 --video ' + VIDEO_VALUE + ' --no_pic ' ).split(' ') ]
 TARGET_DIR = os.path.abspath("..")
 CSV_FOLDERS = [ 'train', 'train2', 'train3', 'train4']
 
@@ -53,8 +53,8 @@ def image():
     return send_file(PNG_FILE, mimetype="image/png")
 
 
-@app.route("/start/<skip>", methods=["POST"])
-def start(skip):
+@app.route("/start/<key>/<skip>", methods=["POST"])
+def start(key, skip):
     global process
 
     with process_lock:
@@ -62,7 +62,7 @@ def start(skip):
             return jsonify({"status": "already running"})
 
         process = subprocess.Popen(
-            PYTHON_APP_ARRAY + [ '--skip', str(skip) ],
+            PYTHON_APP_ARRAY + [  '--key', str(key), '--skip', str(skip) ],
             cwd=TARGET_DIR,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,

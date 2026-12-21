@@ -85,6 +85,17 @@
 
       <br><br>
     </div>
+    <div>
+      <p>Select a SIZE:</p>
+      
+      <label><input type="radio" name="modelChoice" value="vitl" checked > vitl</label>
+      <label><input type="radio" name="modelChoice" value="vitg"> vitg</label>
+      <label><input type="radio" name="modelChoice" value="21vitl"> 21vitl</label>
+      <label><input type="radio" name="modelChoice" value="21vitg"> 21vitg</label>
+
+      <br><br>
+    </div>
+
 
 
 
@@ -148,6 +159,7 @@
 
         async function startApp() {
             const selectedRadio = document.querySelector('input[name="numberChoice"]:checked');
+            const selectedRadioModel = document.querySelector('input[name="modelChoice"]:checked');
 
             if (!selectedRadio) {
               alert('Please select a SKIP number first.');
@@ -155,8 +167,9 @@
             }
 
             const skip =  Number(selectedRadio.value)
+            const model = String(selectedRadioModel.value)
             
-            const response = await fetch("/start/" + skip, {
+            const response = await fetch("/start/" + model + "/" + skip, {
                 method: "POST"
             });
 
