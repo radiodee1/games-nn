@@ -290,7 +290,7 @@ def get_video( num=0 ):
     
     print('video shape', video.shape)
 
-    if use_pil:
+    if use_pil :
         frame = video[0]
         Image.fromarray(frame).save("./pic/video_frame_0.png")
         exit()
@@ -451,43 +451,49 @@ def run_sample_inference(key=None):
     print(img_size, 'height', args_frames, 'frames')
     # Initialize the PyTorch model, load pretrained weights
     
-    if pt_key == 'vitg' or pt_key.startswith('vitg') : 
+    if (pt_key == 'vitg' or pt_key.startswith('vitg')) and not use_pil : 
         model_pt = vit_giant_xformers_rope(img_size=(img_size, img_size), num_frames=batch_size)
         #model_pt.embed_dim = hidden_dim
         model_pt.to(device).eval()
         #if pt_key == 'vitg':
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
 
-    elif pt_key == 'vitl' or pt_key.startswith('vitl'):
+    elif (pt_key == 'vitl' or pt_key.startswith('vitl')) and not use_pil:
         hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size), num_frames=batch_size)
         #model_pt.embed_dim = hidden_dim
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitl(model_pt, pt_model_path)
-    elif  pt_key == '21vitg' or pt_key.startswith('21vitg'): 
+    elif  ( pt_key == '21vitg' or pt_key.startswith('21vitg')) and not use_pil: 
         hidden_dim = 1408
         model_pt = vit_giant_xformers(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
-    elif  pt_key == '21vitl' or pt_key.startswith('21vitl'): 
+    elif  (pt_key == '21vitl' or pt_key.startswith('21vitl')) and not use_pil: 
         hidden_dim = 1024 
         model_pt = vit_large_rope(img_size=(img_size, img_size),  num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
-    elif pt_key == '21vitG' or pt_key.startswith('21vitG'):
+    elif (pt_key == '21vitG' or pt_key.startswith('21vitG')) and not use_pil:
         hidden_dim = 1664 
         model_pt = vit_gigantic_xformers(img_size=(img_size, img_size), num_frames=batch_size)
         model_pt.to(device).eval()
         load_pretrained_vjepa_pt_weights_vitg(model_pt, pt_model_path)
+    else:
+        model_pt = None
 
-    print(model_pt.embed_dim, hidden_dim, 'embed_dim')
+    if not use_pil:
+        print(model_pt.embed_dim, hidden_dim, 'embed_dim')
+
     # Build PyTorch preprocessing transform
     pt_video_transform = build_pt_video_transform(img_size=img_size)
     
     classifier = (
         AttentiveClassifier(embed_dim=hidden_dim, num_heads=16, depth=4, num_classes=ssv2_dim).to(device).eval()
     )
-    classifier = load_pretrained_vjepa_classifier_weights(classifier)
+
+    if not use_pil:
+        classifier = load_pretrained_vjepa_classifier_weights(classifier)
 
     # Initialize the HuggingFace model, load pretrained weights
     if not huggingface_flag and pt_key in ['vitg', 'vitl', '21vitl'] and not skip_huggingface:
