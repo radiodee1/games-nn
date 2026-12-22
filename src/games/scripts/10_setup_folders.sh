@@ -18,7 +18,7 @@ wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitg_384.pt --no-check-certi
 
 #wget https://dl.fbaipublicfiles.com/vjepa2/vjepa2_1_vitG_384.pt --no-check-certificate
 
-hf download DLiebman/pong-8frame-square1 --repo-type dataset --local-dir ~/workspace/VJEPA2_FILES/demo/pic/train
+hf download DLiebman/pong-8frame-square2 --repo-type dataset --local-dir ~/workspace/VJEPA2_FILES/demo/pic/train
 
 rm ~/workspace/VJEPA2_FILES/demo/pic/train/.cache -fr
 
