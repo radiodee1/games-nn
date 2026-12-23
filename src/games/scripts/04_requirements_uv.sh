@@ -24,10 +24,12 @@ uv venv --system-site-packages
 
 uv sync
 
-if ! command -v hf &>/dev/null; then
-  echo "Installing hf..."
-  curl -LsSf https://hf.co/cli/install.sh | bash
-  echo "source bash"
-fi
+echo "run ./26_hf.sh next"
 
-hf --version
+#if ! command -v hf &>/dev/null; then
+#  echo "Installing hf..."
+#  curl -LsSf https://hf.co/cli/install.sh | bash
+#  echo "source bash"
+#fi
+
+#hf --version
