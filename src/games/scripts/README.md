@@ -137,7 +137,7 @@ After this, try the following.
 cd ~/workspace/games-nn/src/games/scripts 
 ./06_clone_vjepa2.sh
 ./04_requirements_uv.sh
-./26_hf.sh
+./26_requirements_hf.sh
 ./10_setup_folders.sh
 ```
 

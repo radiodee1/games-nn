@@ -24,7 +24,7 @@ uv venv --system-site-packages
 
 uv sync
 
-echo "run ./26_hf.sh next"
+echo "run ./26_requirements_hf.sh next"
 
 #if ! command -v hf &>/dev/null; then
 #  echo "Installing hf..."
