@@ -18,13 +18,13 @@ fi
 
 uv --version
 
-cd ../../..
+#cd ../../..
 
-uv python install 3.10
+#uv python install 3.10
 
-uv venv --system-site-packages
+#uv venv --system-site-packages
 
-uv sync
+#uv sync
 
 echo "run ./26_requirements_hf.sh next"
 
