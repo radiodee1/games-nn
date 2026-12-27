@@ -15,6 +15,8 @@ services:
       target: nn 
       dockerfile: Dockerfile 
     image: games-nn:1.0.0 
+    ports:
+      - "5000:5000"
     ipc: host
     volumes:
       - ~/.cache/huggingface:/root/.cache/huggingface

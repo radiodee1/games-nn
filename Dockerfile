@@ -23,6 +23,7 @@ RUN curl -LsSf https://hf.co/cli/install.sh | bash -s -- --exclude-skill
 RUN echo 'export PATH="/root/.local/bin:$PATH"' >> ~/.bashrc 
 SHELL ["/bin/bash", "-c"]
 RUN . /root/.bashrc
+#RUN cd games-nn/src/games/scripts && ./10_setup_folders.sh
+EXPOSE 5000 
 RUN echo "nn"
-#COPY src/ ./src/
 CMD ["bash"]
