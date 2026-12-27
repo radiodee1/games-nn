@@ -234,7 +234,8 @@ def load_classifier_filename():
     return output_path_local
 
 def build_pt_video_transform(img_size):
-    short_side_size = int(256.0 / 224 * img_size)
+    #short_side_size = int(256.0 / 224 * img_size)
+    short_side_size = int(img_size)
     # Eval transform has no random cropping nor flip
     eval_transform = video_transforms.Compose(
         [
