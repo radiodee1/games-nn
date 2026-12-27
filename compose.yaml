@@ -2,17 +2,17 @@
 services:
 
 
-  inference:
+  python:
     build:
       context: .
-      target: llm 
+      target: ${BUILD_TARGET:-llm} 
+      dockerfile: Dockerfile 
+    command: bash 
 
   pytorch:
-    build: .
-    # Or use an official pre-built image instead of 'build: .'
-    # image: pytorch/pytorch:2.16.0-cuda13.5-cudnn9-runtime 
-    target: nn 
-    dockerfile: Dockerfile 
+    build: 
+      target: ${BUILD_TARGET:-nn} 
+      dockerfile: Dockerfile 
     ipc: host
     volumes:
       - .:/workspace
@@ -25,4 +25,4 @@ services:
             - driver: nvidia
               count: all
               capabilities: [gpu]
-    command: python train.py
+    command: bash 

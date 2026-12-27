@@ -1,3 +1,3 @@
 cd ..
 
-docker compose build nn
+docker compose build pytorch
