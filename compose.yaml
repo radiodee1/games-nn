@@ -9,12 +9,13 @@ services:
     command: bash 
 
   pytorch:
-    build: 
+    build:
+      context: .
       target: ${BUILD_TARGET:-nn} 
       dockerfile: Dockerfile 
     ipc: host
     volumes:
-      - .:/workspace
+      - /workspace:/workspace
       - ~/.cache/huggingface:/root/.cache/huggingface
     working_dir: /root/workspace
     command: bash 
