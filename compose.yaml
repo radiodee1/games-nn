@@ -1,0 +1,28 @@
+
+services:
+
+
+  inference:
+    build:
+      context: .
+      target: llm 
+
+  pytorch:
+    build: .
+    # Or use an official pre-built image instead of 'build: .'
+    # image: pytorch/pytorch:2.16.0-cuda13.5-cudnn9-runtime 
+    target: nn 
+    dockerfile: Dockerfile 
+    ipc: host
+    volumes:
+      - .:/workspace
+      - ~/.cache/huggingface:/root/.cache/huggingface
+    working_dir: /workspace
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+    command: python train.py
