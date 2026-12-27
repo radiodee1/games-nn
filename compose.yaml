@@ -4,18 +4,19 @@ services:
   python:
     build:
       context: .
-      target: ${BUILD_TARGET:-llm} 
+      target: llm 
       dockerfile: Dockerfile 
+    image: games-llm:1.0.0
     command: bash 
 
   pytorch:
     build:
       context: .
-      target: ${BUILD_TARGET:-nn} 
+      target: nn 
       dockerfile: Dockerfile 
+    image: games-nn:1.0.0 
     ipc: host
     volumes:
-      - /workspace:/workspace
       - ~/.cache/huggingface:/root/.cache/huggingface
     working_dir: /root/workspace
     command: bash 

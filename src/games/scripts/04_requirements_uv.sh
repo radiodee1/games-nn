@@ -1,5 +1,7 @@
 #!/usr/bin/env bash
 
+mkdir -p ../../../../VJEPA2_FILES/demo/json
+
 cp -f classes_pong.json ../../../../VJEPA2_FILES/demo/json/.
 
 set -euo pipefail
