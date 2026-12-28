@@ -11,6 +11,8 @@ uv sync
 mkdir -p ~/workspace/VJEPA2_FILES/demo/json
 mkdir -p ~/workspace/VJEPA2_FILES/demo/pic/train
 
+cd ~/workspace/games-nn/src/games/scripts
+
 cp classes_pong.json ../../../../VJEPA2_FILES/demo/json/.
 
 cd ~/workspace/VJEPA2_FILES/demo

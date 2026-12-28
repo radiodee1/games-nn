@@ -119,7 +119,7 @@ https://github.com/facebookresearch/vjepa2
 
 https://github.com/Tsunami-kun/vjepa2.1-pca
 
-## Essential Setup Command 
+## Essential Setup Commands  
 
 For runpod we want the project to live on the root directory and the root user's home directory at the same time. Before running any code, execute the following.
 
@@ -137,6 +137,7 @@ After this, try the following.
 cd ~/workspace/games-nn/src/games/scripts 
 ./06_clone_vjepa2.sh
 ./04_requirements_uv.sh
+./26_requirements_hf.sh 
 ./28_requirements_files.sh
 ```
 
@@ -147,3 +148,20 @@ Finally, to start training, try the following.
 ```
 
 This will randomly pic `mp4` files from a collection of 2,500. You may get results if you stop at 1,000. Then run `./19_launch_api.sh` and open the browser to port 5000. You can start the test app from there. Watch closely and see if `vjepa2` can play pong.
+
+## Docker Commands
+
+With Docker some of the settup is done automatically. Do the following at the shell input.
+
+```
+cd ~/workspace/games-nn/src/games/scripts 
+./28_requirements_files.sh
+```
+
+If you are using Docker on a local computer without the resources of something like runpod, do the following.
+
+```
+cd ~/workspace/games-nn/src/games/scripts 
+./27_requirements_files_vitl.sh
+```
+

@@ -1,5 +1,17 @@
 #!/usr/bin/bash
 
+cd ../../..
+
+uv python install 3.10
+
+uv venv --system-site-packages
+
+uv sync
+
+cd ~/workspace/games-nn/src/games/scripts
+
+cp classes_pong.json ../../../../VJEPA2_FILES/demo/json/.
+
 mkdir -p ~/workspace/VJEPA2_FILES/demo/json
 mkdir -p ~/workspace/VJEPA2_FILES/demo/pic/train
 
