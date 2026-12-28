@@ -6,7 +6,7 @@ services:
       context: .
       target: llm 
       dockerfile: Dockerfile 
-    image: games-llm:1.0.0
+    image: dliebman/games-llm:1.0.0
     command: bash 
 
   pytorch:
@@ -14,7 +14,7 @@ services:
       context: .
       target: nn 
       dockerfile: Dockerfile 
-    image: games-nn:1.0.0 
+    image: dliebman/games-nn:1.0.0 
     ports:
       - "5000:5000"
     ipc: host
