@@ -15,7 +15,7 @@ CMD ["bash"]
 
 # Stage 3: Production image (leaner runtime)
 FROM base AS nn
-RUN apt-get update && apt-get install -y python3-pip wget curl git python3-venv && apt-get clean && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y python3-pip wget curl git python3-venv libgl1 libglib2.0-0 && apt-get clean && rm -rf /var/lib/apt/lists/*
 RUN cd games-nn/src/games/scripts && ./06_clone_vjepa2.sh
 RUN cd games-nn/src/games/scripts && ./04_requirements_uv.sh 
 RUN curl -LsSf https://hf.co/cli/install.sh | bash -s -- --exclude-skill
