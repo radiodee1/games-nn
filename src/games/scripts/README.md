@@ -155,13 +155,13 @@ With Docker some of the settup is done automatically. Do the following at the sh
 
 ```
 cd ~/workspace/games-nn/src/games/scripts 
-./28_requirements_files.sh
+./29_docker.sh
 ```
 
 If you are using Docker on a local computer without the resources of something like runpod, do the following.
 
 ```
 cd ~/workspace/games-nn/src/games/scripts 
-./27_requirements_files_vitl.sh
+./30_docker_vitl.sh
 ```
 
