@@ -17,6 +17,7 @@ services:
     image: dliebman/games-nn:1.0.0 
     ports:
       - "5000:5000"
+      - "22:22"
     ipc: host
     volumes:
       - ~/.cache/huggingface:/root/.cache/huggingface
