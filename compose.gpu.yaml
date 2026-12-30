@@ -1,9 +1,0 @@
-services:
-  pytorch:
-    deploy:
-      resources:
-        reservations:
-          devices:
-            - driver: nvidia
-              count: all # Or specify an integer like 1, or use device_ids: ['0']
-              capabilities: [gpu]
