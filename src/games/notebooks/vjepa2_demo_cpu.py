@@ -624,7 +624,7 @@ if __name__ == "__main__":
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
     parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", "21vitl", or "21vitg" ')
     parser.add_argument('--batch', type=int, default=-1, help='choose batch size')
-    parser.add_argument('--lora', type=int, default=2, help='Use Lora. Num is how many lora layers.')
+    parser.add_argument('--lora', type=int, default=0, help='Use Lora. Num is how many lora layers.')
     parser.add_argument('--frames', type=int, default=4, help='Use this many frames in each mp4.')
     parser.add_argument('--img_size', type=int, default=-1, help='Override internal img_size.')
     args = parser.parse_args()
