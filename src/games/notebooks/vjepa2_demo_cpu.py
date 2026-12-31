@@ -179,10 +179,6 @@ def load_pretrained_vjepa_classifier_weights(classifier):
     print(in_features, 'in_features')
     classifier.linear = nn.Linear(in_features, num_classes)
 
-    #show_keys(pretrained_dict)
-    show_shape(classifier.state_dict(), 'linear.weight')
-    show_shape(classifier.state_dict(), 'linear.bias')
-
     linear_classifier_dict = {}
 
     if os.path.exists(weight_path_ckpt):
@@ -194,9 +190,12 @@ def load_pretrained_vjepa_classifier_weights(classifier):
         for name, module in classifier.named_modules():
             if isinstance(module, torch.nn.Linear):
                 print('+', name)
-                
             else:
                 print('|', name)
+
+    #show_keys(pretrained_dict)
+    show_shape(classifier.state_dict(), 'linear.weight')
+    show_shape(classifier.state_dict(), 'linear.bias')
 
     save_weights = True
     

@@ -102,6 +102,9 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
    
     if not optimizer_flag:
 
+        if lora_trim <= 0:
+            use_lora = False
+
         model = model_input
         
         for name, parameter in model.named_modules():
