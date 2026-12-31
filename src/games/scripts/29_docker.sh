@@ -1,6 +1,6 @@
 #!/usr/bin/bash
 
-apt-get update && apt-get install -y python3-pip wget curl git python3-venv libgl1 libglib2.0-0 && apt-get clean && rm -rf /var/lib/apt/lists/*
+apt-get update && apt-get install -y python3-pip wget curl git python3-venv libgl1 libglib2.0-0 ffmpeg && apt-get clean && rm -rf /var/lib/apt/lists/*
 
 ./06_clone_vjepa2.sh
 
