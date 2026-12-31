@@ -104,8 +104,11 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
         model = model_input
         
-        for parameter in model.parameters():
-            parameter.requires_grad = False
+        for name, parameter in model.named_modules():
+            if name.startswith('linear') and not use_lora:
+                parameter.requires_grad = True
+            else:
+                parameter.requires_grad = False
 
         # Run this to look at the exact names of your linear layers
         target = []
@@ -121,12 +124,10 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
         if lora_trim > 0:
             target_modules = target[- lora_trim:]
             print(target_modules)
-        elif lora_trim == 0:
+        elif lora_trim <= 0:
             #target_modules = target
             target_modules = []
             use_lora = False
-        elif lora_trim == -1:
-            target_modules = target[-1: ]
 
         if use_lora:
 
@@ -157,20 +158,23 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
             model = model_peft
             
 
-
-        for parameter in linear_classifier.parameters():
-            #if lora_trim > -1 or True:
-            parameter.requires_grad = True
-
         if use_lora:
+            for parameter in linear_classifier.parameters():
+                #if lora_trim > -1 or True:
+                parameter.requires_grad = True
+
             model.print_trainable_parameters()
 
         criterion = nn.CrossEntropyLoss()
         
-        #trainable_params = list(model.parameters()) + list(linear_classifier.parameters())
-        trainable_params = [p for p in model.parameters() if p.requires_grad] + [p for p in linear_classifier.parameters() if p.requires_grad]
+        #trainable_params = [p for p in model.parameters() if p.requires_grad] + [p for p in linear_classifier.parameters() if p.requires_grad]
         
-        print( 'trainable_params')
+        if not use_lora:
+            trainable_params = [p for p in model.parameters() if p.requires_grad]
+        else:
+            trainable_params = [p for p in model.parameters() if p.requires_grad] + [p for p in linear_classifier.parameters() if p.requires_grad]
+
+        print('trainable_params')
 
         optimizer = optim.AdamW(
             #model.parameters()
@@ -191,9 +195,10 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
         print('not optimizer init')
 
     model.to(device)
-    linear_classifier.to(device)
     #model.eval() # train() ## <-- must not specify bc of peft
-    linear_classifier.train()
+    if use_lora:
+        linear_classifier.to(device)
+        linear_classifier.train()
 
     train_loss = 0.0
     for inputs, labels in  out_patch_features_pt  : ## test values
@@ -201,8 +206,11 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
         
         #print(inputs.shape, labels.shape, 'inputs, labels')
         optimizer.zero_grad()
-        outputs = model(inputs)
-        out = linear_classifier(outputs)
+        if use_lora:
+            outputs = model(inputs)
+            out = linear_classifier(outputs)
+        else:
+            out = model(inputs)
         print(labels)
         loss = criterion(out, labels)
         loss.backward()
@@ -216,8 +224,10 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
     print('past train_loss', train_loss_past )
     if save_checkpoint or True:
-        save_simple(linear_classifier.state_dict(), optimizer.state_dict())
+        if not use_lora:
+            save_simple(model.state_dict(), optimizer.state_dict())
         if use_lora:
+            save_simple(linear_classifier.state_dict(), optimizer.state_dict())
             save_lora(model)
 
     return model

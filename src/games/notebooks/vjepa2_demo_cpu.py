@@ -156,7 +156,9 @@ def load_pretrained_vjepa_classifier_weights(classifier):
 
     if classifier_flag == True and image_span != 1:
         print('load classifier no')
+
         return classifier
+
     weight_path_pretrain = os.path.join(home_dir, LOCAL_FILE_STORE , PT_FILENAME[pt_key][0] )# 'ssv2-vitg-384-64x2x3.pt')
     weight_path_ckpt = load_classifier_filename()
 
@@ -165,31 +167,39 @@ def load_pretrained_vjepa_classifier_weights(classifier):
     pretrained_dict = torch.load(weight_path_pretrain, weights_only=True, map_location=device)["classifiers"][0]
     print('pretrained', weight_path_pretrain)
 
-    pretrained_dict = edit_weights(pretrained_dict)
+    pretrained_dict = edit_weights(pretrained_dict, rm_linear = False)
     print('before del')
     
+    msg = classifier.load_state_dict(pretrained_dict, strict=False)
+
+    print("Pretrained weights loaded with msg: {}".format(msg))
+
+    in_features = classifier.linear.in_features
+    out_features = classifier.linear.out_features ## <-- not used
+    print(in_features, 'in_features')
+    classifier.linear = nn.Linear(in_features, num_classes)
+
     #show_keys(pretrained_dict)
-    #show_shape(pretrained_dict, 'linear.weight')
-    #show_shape(pretrained_dict, 'linear.bias')
-
-    #in_features = classifier.linear.in_features
-    out_features = classifier.linear.out_features
-
-    linear_classifier = nn.Linear(out_features, num_classes)
-    print(linear_classifier)
+    show_shape(classifier.state_dict(), 'linear.weight')
+    show_shape(classifier.state_dict(), 'linear.bias')
 
     linear_classifier_dict = {}
 
     if os.path.exists(weight_path_ckpt):
         linear_classifier_dict = torch.load(weight_path_ckpt, weights_only=False, map_location=device)
         linear_classifier_dict = linear_classifier_dict['model_state_dict']
-        linear_classifier.load_state_dict(linear_classifier_dict, strict=False)
+        classifier.load_state_dict(linear_classifier_dict, strict=False)
 
-    msg = classifier.load_state_dict(pretrained_dict, strict=False)
+    if True:
+        for name, module in classifier.named_modules():
+            if isinstance(module, torch.nn.Linear):
+                print('+', name)
+                
+            else:
+                print('|', name)
 
     save_weights = True
     
-    print("Pretrained weights loaded with msg: {}".format( msg))
     print('regular weights')
 
     #if save_weights and image_span == 1 and False: # and weight_path_used == weight_path_pretrain:
@@ -493,7 +503,7 @@ def run_sample_inference(key=None):
         AttentiveClassifier(embed_dim=hidden_dim, num_heads=16, depth=4, num_classes=ssv2_dim).to(device).eval()
     )
 
-    if not use_pil:
+    if not use_pil :
         classifier = load_pretrained_vjepa_classifier_weights(classifier)
 
     # Initialize the HuggingFace model, load pretrained weights
@@ -608,14 +618,14 @@ if __name__ == "__main__":
     parser.add_argument('--vjepa_root', type=Path, default=None, help='Root of vjepa2 github project')
     parser.add_argument('--single', action="store_true", help='Process one individual file. Takes precedence over others.')
     parser.add_argument('--image_span', type=int, default=1, help='Process this number of files.')
-    parser.add_argument('--load_checkpoint', action='store_true', help='Load checkpoint during train. Not used.')
-    parser.add_argument('--save_checkpoint', action='store_true', help='Save checkpoint during train. Not used.')
+    #parser.add_argument('--load_checkpoint', action='store_true', help='Load checkpoint during train. Not used.')
+    #parser.add_argument('--save_checkpoint', action='store_true', help='Save checkpoint during train. Not used.')
     parser.add_argument('--foldername', type=str, default='train', help='Use "name" as folder for datasets.')
     parser.add_argument('--testset', action='store_true', help='use data for test set/evaluation.')
     parser.add_argument('--checkpoint', type=str, default='vjepa2.pt', help='choose from saved checkpoint files.')
     parser.add_argument('--key', type=str, default='vitl', help='choose "vitl", "vitg", "21vitl", or "21vitg" ')
     parser.add_argument('--batch', type=int, default=-1, help='choose batch size')
-    parser.add_argument('--lora', type=int, default=2, help='Use Lora.')
+    parser.add_argument('--lora', type=int, default=2, help='Use Lora. Num is how many lora layers.')
     parser.add_argument('--frames', type=int, default=4, help='Use this many frames in each mp4.')
     parser.add_argument('--img_size', type=int, default=-1, help='Override internal img_size.')
     args = parser.parse_args()
