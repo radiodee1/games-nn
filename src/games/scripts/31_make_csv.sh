@@ -21,4 +21,8 @@ else
     echo "$PWD/$key $value" >>$OUTFILE
   done < <(jq -r 'to_entries[] | [.key, .value] | @tsv' video_image_label.json)
 
+  echo "validation file"
+
+  head -n 20 $OUTFILE >validation.csv
+
 fi
