@@ -13,8 +13,8 @@ else
 
   echo "train folder"
 
-  rm $OUTFILE
   touch $OUTFILE
+  rm $OUTFILE
 
   while IFS=$'\t' read -r key value; do
     #echo "$PWD/$key $value"
