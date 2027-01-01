@@ -45,7 +45,7 @@ PT_FILENAME = {
     'vitl': ['ssv2-vitl-16x2x3.pt',   'facebook/vjepa2-vitl-fpc16-256-ssv2', 'vitl.pt' ,  512], ## 256 
     'vitg': ['ssv2-vitg-384-64x2x3.pt', 'facebook/vjepa2-vitg-fpc64-384', 'vitg-384.pt', 384 ],
     '21vitl': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 384],
-    '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 512], ## 384 
+    '21vitg': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 384], ## 384 , 512 
     '21vitG': ['ssv2-vitg-384-64x2x3.pt', '', 'vjepa2_1_vitG_384.pt', 384],
     '21vitgmod': ['ssv2-vitg-384-64x2x3.pt', '','vjepa2_1_vitg_384.pt', 512],
     '21vitlmod': ['ssv2-vitl-16x2x3.pt', '','vjepa2_1_vitl_dist_vitG_384.pt', 512],
@@ -186,16 +186,9 @@ def load_pretrained_vjepa_classifier_weights(classifier):
         linear_classifier_dict = linear_classifier_dict['model_state_dict']
         classifier.load_state_dict(linear_classifier_dict, strict=False)
 
-    if True:
-        for name, module in classifier.named_modules():
-            if isinstance(module, torch.nn.Linear):
-                print('+', name)
-            else:
-                print('|', name)
-
     #show_keys(pretrained_dict)
-    show_shape(classifier.state_dict(), 'linear.weight')
-    show_shape(classifier.state_dict(), 'linear.bias')
+    #show_shape(classifier.state_dict(), 'linear.weight')
+    #show_shape(classifier.state_dict(), 'linear.bias')
 
     save_weights = True
     
