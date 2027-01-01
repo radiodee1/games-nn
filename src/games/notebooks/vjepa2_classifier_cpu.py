@@ -104,6 +104,8 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
         if lora_trim <= 0:
             use_lora = False
+        else:
+            use_lora = True
 
         model = model_input
         
@@ -118,7 +120,10 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
         target_modules = []
         for name, module in model.named_modules():
             if isinstance(module, torch.nn.Linear):
-                print('+', name)
+                if module.requires_grad:
+                    print('++', name)
+                else:
+                    print('+', name)
                 target.append(name)
             else:
                 print('|', name)
@@ -163,7 +168,6 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
 
         if use_lora:
             for parameter in linear_classifier.parameters():
-                #if lora_trim > -1 or True:
                 parameter.requires_grad = True
 
             model.print_trainable_parameters()
