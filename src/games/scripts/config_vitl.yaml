@@ -1,6 +1,6 @@
 cpus_per_task: 16
 eval_name: video_classification_frozen
-folder: /your_folder/evals/vitl/ssv2
+folder: /home/dave/workspace/VJEPA2_FILES/evals/vitl/ssv2
 mem_per_gpu: 220G
 nodes: 8
 max_workers: 8
@@ -13,16 +13,16 @@ experiment:
     num_probe_blocks: 4
   data:
     dataset_type: VideoDataset
-    dataset_train: /your_data_path/ssv2_train_paths.csv
-    dataset_val: /your_data_path/ssv2_val_paths.csv
-    frame_step: 4
-    frames_per_clip: 16
-    num_classes: 174
+    dataset_train: /home/dave/workspace/VJEPA2_FILES/demo/pic/train/video.csv
+    dataset_val: /home/dave/workspace/VJEPA2_FILES/demo/pic/train/validation.csv
+    frame_step: 1 
+    frames_per_clip: 8
+    num_classes: 3 
     num_segments: 2
     num_views_per_segment: 3
     resolution: 256
   optimization:
-    batch_size: 4
+    batch_size: 1 
     multihead_kwargs:
     - final_lr: 0.0
       final_weight_decay: 0.01
