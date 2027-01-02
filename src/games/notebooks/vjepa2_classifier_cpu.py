@@ -8,6 +8,8 @@ from torch.utils.data import DataLoader
 from torchvision import datasets, models, transforms
 import os 
 import glob
+import shutil
+import math 
 
 from peft import LoraConfig, get_peft_model, PeftModel 
 
@@ -229,7 +231,9 @@ def train_simple(model_input, linear_classifier, out_patch_features_pt):
     print(f"Train Loss: {epoch_train_loss:.4f} len out_patch_features_pt = {len(out_patch_features_pt)}")
     train_loss_past.append(round(epoch_train_loss, 3))
 
-    print('past train_loss', train_loss_past )
+    #print('past train_loss', train_loss_past )
+    print_in_columns(train_loss_past)
+
     if save_checkpoint or True:
         if not use_lora:
             save_simple(model.state_dict(), optimizer.state_dict())
@@ -382,3 +386,28 @@ def make_load_checkpoint_name(chkpt):
     return output_path_local 
 
     pass
+
+def print_in_columns( data):
+    if not data:
+        return
+    data = [str(item) for item in data]
+    try:
+        terminal_width = shutil.get_terminal_size().columns
+    except OSError:
+        terminal_width = 80
+    max_len = max(len(item) for item in data)
+    num_items = len(data)
+    column_width = max_len + 2
+    num_cols = terminal_width // column_width
+    if num_cols == 0:
+        num_cols = 1
+        column_width = terminal_width
+    num_rows = math.ceil(num_items / num_cols)
+    for row in range(num_rows):
+        for col in range(num_cols):
+            index = col * num_rows + row
+            if index < num_items:
+                d = str(data[index]) + '                    '
+                d = d[: column_width]
+                print(d, end="")
+        print() # Newline at the end of each row
